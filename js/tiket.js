@@ -2,6 +2,7 @@
   const events = Array.isArray(window.PORTAL_EVENTS) ? window.PORTAL_EVENTS : [];
   if (events.length === 0) return;
 
+  const STORAGE_KEY = "panggung_kampus_bookings_v1";
   const PROMO_RATES = {
     KAMPUS10: 0.10,
     SENI15: 0.15
@@ -24,6 +25,13 @@
   const sumQty = document.getElementById("sum-qty");
   const sumDiscount = document.getElementById("sum-discount");
   const sumTotal = document.getElementById("sum-total");
+
+  const ticketOutput = document.getElementById("ticket-output");
+  const passCodeEl = document.getElementById("pass-code");
+  const passDetailsEl = document.getElementById("pass-details");
+  const copyCodeBtn = document.getElementById("copy-code-btn");
+  const printPassBtn = document.getElementById("print-pass-btn");
+  const historyContainer = document.getElementById("booking-history-container");
 
   let activePromoCode = "";
 
@@ -103,6 +111,80 @@
     };
   }
 
+  function generateBookingCode() {
+    const randomPart = Math.floor(1000 + Math.random() * 9000);
+    const timePart = String(Date.now()).slice(-3);
+    return "PK-2027-" + randomPart + timePart;
+  }
+
+  function loadHistory() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      return raw ? JSON.parse(raw) : [];
+    } catch (err) {
+      return [];
+    }
+  }
+
+  function saveBooking(record) {
+    const list = loadHistory();
+    list.unshift(record);
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list.slice(0, 10)));
+    } catch (err) {
+      // Abaikan jika penyimpanan lokal dibatasi peramban
+    }
+  }
+
+  function renderHistory() {
+    const list = loadHistory();
+    if (list.length === 0) {
+      historyContainer.innerHTML = "<p>Belum ada riwayat pemesanan tiket pada peramban ini.</p>";
+      return;
+    }
+
+    historyContainer.innerHTML =
+      '<div class="table-wrap">' +
+        "<table>" +
+          "<thead>" +
+            "<tr>" +
+              '<th scope="col">Kode Booking</th>' +
+              '<th scope="col">Acara</th>' +
+              '<th scope="col">Kategori &amp; Jumlah</th>' +
+              '<th scope="col">Pemesan</th>' +
+              '<th scope="col">Total</th>' +
+            "</tr>" +
+          "</thead>" +
+          "<tbody>" +
+            list.map(function (item) {
+              return (
+                "<tr>" +
+                  "<td><strong>" + item.code + "</strong></td>" +
+                  "<td>" + item.eventTitle + '<br><span class="meta-inline">' + item.dateText + "</span></td>" +
+                  "<td>" + item.tierName + " (" + item.qty + " tiket)</td>" +
+                  "<td>" + item.buyerName + '<br><span class="meta-inline">ID: ' + item.buyerNim + "</span></td>" +
+                  "<td>" + formatRupiah(item.total) + "</td>" +
+                "</tr>"
+              );
+            }).join("") +
+          "</tbody>" +
+        "</table>" +
+      "</div>";
+  }
+
+  function displayDigitalPass(record) {
+    passCodeEl.textContent = record.code;
+    passDetailsEl.innerHTML =
+      "<dt>Nama Pemesan</dt><dd>" + record.buyerName + " (" + record.buyerNim + ")</dd>" +
+      "<dt>Acara</dt><dd>" + record.eventTitle + "</dd>" +
+      "<dt>Jadwal &amp; Gedung</dt><dd>" + record.dateText + ", " + record.venue + "</dd>" +
+      "<dt>Kategori &amp; Jumlah</dt><dd>" + record.tierName + " (" + record.qty + " tiket)</dd>" +
+      "<dt>Total Lunas</dt><dd>" + formatRupiah(record.total) + "</dd>";
+
+    ticketOutput.hidden = false;
+    ticketOutput.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+
   eventSelect.addEventListener("change", function () {
     populateTierOptions();
     updateSummary();
@@ -163,7 +245,25 @@
       return;
     }
 
-    feedbackEl.textContent = "Data tervalidasi. Memproses penerbitan E-Tiket...";
+    const bookingRecord = {
+      code: generateBookingCode(),
+      eventId: summary.event.id,
+      eventTitle: summary.event.title,
+      dateText: summary.event.dateText,
+      venue: summary.event.venue,
+      tierName: summary.tier.name,
+      qty: summary.qty,
+      total: summary.total,
+      buyerName: buyerName,
+      buyerNim: buyerNim,
+      buyerEmail: buyerEmail,
+      buyerPhone: buyerPhone
+    };
+
+    feedbackEl.textContent = "E-Tiket berhasil diterbitkan dengan kode " + bookingRecord.code + ".";
+    saveBooking(bookingRecord);
+    displayDigitalPass(bookingRecord);
+    renderHistory();
   });
 
   document.getElementById("reset-form-btn").addEventListener("click", function () {
@@ -175,7 +275,24 @@
     }, 0);
   });
 
+  copyCodeBtn.addEventListener("click", function () {
+    const codeText = passCodeEl.textContent;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(codeText).then(function () {
+        copyCodeBtn.textContent = "Kode Tersalin";
+        setTimeout(function () {
+          copyCodeBtn.textContent = "Salin Kode Booking";
+        }, 2000);
+      });
+    }
+  });
+
+  printPassBtn.addEventListener("click", function () {
+    window.print();
+  });
+
   populateEventOptions();
   populateTierOptions();
   updateSummary();
+  renderHistory();
 })();
