@@ -262,3 +262,178 @@ tbody tr:hover {
   gap: 1rem 2rem;
   font-size: 0.92rem;
 }
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.field-group label {
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="number"],
+select {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  font-family: inherit;
+  font-size: 0.95rem;
+  color: var(--ink);
+  background-color: var(--bg);
+  border: 1.5px solid var(--line-strong);
+  border-radius: 0;
+}
+
+.meta-pairs {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.35rem 1rem;
+  margin: 0.75rem 0 1.15rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.9rem;
+}
+
+.meta-pairs dt {
+  font-weight: 700;
+}
+
+.meta-pairs dd {
+  margin: 0;
+}
+
+.booking-layout {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 2.25rem;
+  align-items: start;
+  margin-top: 1.5rem;
+}
+
+.ticket-form fieldset {
+  border: 1.5px solid var(--line-strong);
+  padding: 1.35rem;
+  margin: 0 0 1.5rem;
+}
+
+.form-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 0.85rem;
+}
+
+.stepper-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.stepper-row button {
+  width: 2.4rem;
+  height: 2.4rem;
+  border: 1.5px solid var(--line-strong);
+  background: var(--bg);
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.stepper-row button:hover {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.stepper-row input {
+  width: 4.5rem;
+  text-align: center;
+}
+
+.promo-row {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.form-feedback {
+  margin-top: 0.75rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.summary-card {
+  border: 1.5px solid var(--line-strong);
+  padding: 1.35rem;
+}
+
+.summary-lines {
+  list-style: none;
+  margin: 1rem 0;
+  padding: 0;
+}
+
+.summary-lines li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.45rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.summary-lines li.total-row {
+  border-bottom: none;
+  border-top: 2px solid var(--line-strong);
+  padding-top: 0.75rem;
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+.ticket-pass {
+  margin-top: 1.5rem;
+  border: 2px solid var(--line-strong);
+  padding: 1.35rem;
+  background-color: var(--tint-accent);
+}
+
+.booking-code {
+  font-family: var(--font-mono);
+  font-size: 1.2rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  margin: 0.35rem 0 0.85rem;
+}
+
+.barcode-strip {
+  height: 36px;
+  margin-block: 1rem;
+  background: repeating-linear-gradient(
+    to right,
+    var(--ink) 0,
+    var(--ink) 3px,
+    transparent 3px,
+    transparent 6px,
+    var(--ink) 6px,
+    var(--ink) 8px,
+    transparent 8px,
+    transparent 13px
+  );
+}
+
+@media (max-width: 900px) {
+  .booking-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .form-grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
