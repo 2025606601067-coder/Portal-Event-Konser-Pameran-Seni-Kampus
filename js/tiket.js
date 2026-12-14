@@ -1,8 +1,9 @@
 (function () {
   const events = Array.isArray(window.PORTAL_EVENTS) ? window.PORTAL_EVENTS : [];
+  const helpers = window.PORTAL_HELPERS;
   if (events.length === 0) return;
 
-  const STORAGE_KEY = "panggung_kampus_bookings_v1";
+  const STORAGE_KEY = helpers ? helpers.STORAGE_KEY : "panggung_kampus_bookings_v1";
   const PROMO_RATES = {
     KAMPUS10: 0.10,
     SENI15: 0.15
@@ -36,7 +37,7 @@
   let activePromoCode = "";
 
   function formatRupiah(angka) {
-    return "Rp " + Number(angka).toLocaleString("id-ID");
+    return helpers ? helpers.formatRupiah(angka) : "Rp " + Number(angka).toLocaleString("id-ID");
   }
 
   function populateEventOptions() {
@@ -57,8 +58,11 @@
     return events.find(function (ev) { return ev.id === eventSelect.value; }) || events[0];
   }
 
-  function populateTierOptions() {
+  function populateTierOptions(preferredTierCode) {
+    if (helpers) helpers.syncEventQuotas();
     const ev = getSelectedEvent();
+    const currentCode = preferredTierCode || tierSelect.value;
+
     tierSelect.innerHTML = ev.tiers
       .map(function (tier) {
         return (
@@ -68,6 +72,10 @@
         );
       })
       .join("");
+
+    if (currentCode && ev.tiers.some(function (t) { return t.code === currentCode; })) {
+      tierSelect.value = currentCode;
+    }
   }
 
   function getSelectedTier() {
@@ -130,7 +138,7 @@
     const list = loadHistory();
     list.unshift(record);
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(list.slice(0, 10)));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list.slice(0, 20)));
     } catch (err) {
       // Abaikan jika penyimpanan lokal dibatasi peramban
     }
@@ -160,7 +168,7 @@
               return (
                 "<tr>" +
                   "<td><strong>" + item.code + "</strong></td>" +
-                  "<td>" + item.eventTitle + '<br><span class="meta-inline">' + item.dateText + "</span></td>" +
+                  '<td><a href="./detail.html?id=' + encodeURIComponent(item.eventId) + '">' + item.eventTitle + '</a><br><span class="meta-inline">' + item.dateText + "</span></td>" +
                   "<td>" + item.tierName + " (" + item.qty + " tiket)</td>" +
                   "<td>" + item.buyerName + '<br><span class="meta-inline">ID: ' + item.buyerNim + "</span></td>" +
                   "<td>" + formatRupiah(item.total) + "</td>" +
@@ -251,6 +259,7 @@
       eventTitle: summary.event.title,
       dateText: summary.event.dateText,
       venue: summary.event.venue,
+      tierCode: summary.tier.code,
       tierName: summary.tier.name,
       qty: summary.qty,
       total: summary.total,
@@ -262,6 +271,8 @@
 
     feedbackEl.textContent = "E-Tiket berhasil diterbitkan dengan kode " + bookingRecord.code + ".";
     saveBooking(bookingRecord);
+    populateTierOptions(summary.tier.code);
+    updateSummary();
     displayDigitalPass(bookingRecord);
     renderHistory();
   });
@@ -291,8 +302,9 @@
     window.print();
   });
 
+  const initialParams = new URLSearchParams(window.location.search);
   populateEventOptions();
-  populateTierOptions();
+  populateTierOptions(initialParams.get("tier"));
   updateSummary();
   renderHistory();
 })();
