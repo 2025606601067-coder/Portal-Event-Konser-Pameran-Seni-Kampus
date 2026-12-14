@@ -21,7 +21,6 @@
     return text.indexOf("sabtu") !== -1 || text.indexOf("minggu") !== -1;
   }
 
-  // === Tambahan Commit 2: Sinkronisasi URL & Rincian Kuota ===
   const breakdownEl = document.createElement("span");
   breakdownEl.className = "results-breakdown";
   if (statusEl && statusEl.parentNode) {
@@ -111,7 +110,16 @@
     });
 
     statusEl.textContent = "Menampilkan " + filtered.length + " dari " + events.length + " agenda terdaftar.";
-
+    updateURLFromFilters();
+    const totalAvailableSeats = filtered.reduce(function (acc, ev) {
+      return acc + getTotalQuota(ev);
+    }, 0);
+    breakdownEl.textContent = " (Total " + totalAvailableSeats.toLocaleString("id-ID") + " tiket tersedia pada hasil ini)";
+    updateURLFromFilters();
+    const totalAvailableSeats = filtered.reduce(function (acc, ev) {
+      return acc + getTotalQuota(ev);
+    }, 0);
+    breakdownEl.textContent = " (Total " + totalAvailableSeats.toLocaleString("id-ID") + " tiket tersedia pada hasil ini)";
     if (filtered.length === 0) {
       gridEl.innerHTML =
         '<article class="catalog-item">' +
