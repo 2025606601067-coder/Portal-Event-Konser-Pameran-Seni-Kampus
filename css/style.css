@@ -432,6 +432,33 @@ select {
   }
 }
 
+.filter-actions {
+  display: flex;
+  align-items: flex-end;
+}
+
+.btn-reset-filter {
+  width: 100%;
+  padding: 0.65rem 1rem;
+  border: 1px solid currentColor;
+  border-radius: 6px;
+  background-color: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s ease, transform 0.15s ease;
+}
+
+.btn-reset-filter:hover {
+  opacity: 0.8;
+}
+
+.btn-reset-filter:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
 @media (max-width: 560px) {
   .form-grid-2 {
     grid-template-columns: 1fr;
