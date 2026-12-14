@@ -63,6 +63,20 @@
           <option value="harga-tinggi">Harga Tiket Tertinggi</option>
         </select>
       </div>
+      <div class="field-group">
+        <label for="filter-schedule">Waktu Pelaksanaan</label>
+        <select id="filter-schedule" name="schedule">
+          <option value="semua">Semua Hari</option>
+          <option value="weekday">Hari Kerja (Senin - Jumat)</option>
+          <option value="weekend">Akhir Pekan (Sabtu - Minggu)</option>
+        </select>
+      </div>
+
+      <div class="field-group filter-actions">
+        <button type="reset" class="btn-reset-filter" id="btn-reset-filter">
+          Reset Penyaring
+        </button>
+      </div>
     </form>
 
     <p class="results-status" id="results-status" aria-live="polite">Memuat daftar acara kampus...</p>
