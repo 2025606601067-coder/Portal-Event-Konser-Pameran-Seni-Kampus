@@ -21,6 +21,38 @@
     return text.indexOf("sabtu") !== -1 || text.indexOf("minggu") !== -1;
   }
 
+  // === Tambahan Commit 2: Sinkronisasi URL & Rincian Kuota ===
+  const breakdownEl = document.createElement("span");
+  breakdownEl.className = "results-breakdown";
+  if (statusEl && statusEl.parentNode) {
+    statusEl.parentNode.insertBefore(breakdownEl, statusEl.nextSibling);
+  }
+
+  function applyFiltersFromURL() {
+    const params = new URLSearchParams(window.location.search);
+    if (params.has("search")) searchInput.value = params.get("search");
+    if (params.has("category")) categorySelect.value = params.get("category");
+    if (params.has("quota")) quotaSelect.value = params.get("quota");
+    if (params.has("sort")) sortSelect.value = params.get("sort");
+    if (scheduleSelect && params.has("schedule")) {
+      scheduleSelect.value = params.get("schedule");
+    }
+  }
+
+  function updateURLFromFilters() {
+    const params = new URLSearchParams();
+    if (searchInput.value.trim()) params.set("search", searchInput.value.trim());
+    if (categorySelect.value !== "semua") params.set("category", categorySelect.value);
+    if (quotaSelect.value !== "semua") params.set("quota", quotaSelect.value);
+    if (sortSelect.value !== "tanggal") params.set("sort", sortSelect.value);
+    if (scheduleSelect && scheduleSelect.value !== "semua") {
+      params.set("schedule", scheduleSelect.value);
+    }
+    const queryString = params.toString();
+    const newUrl = window.location.pathname + (queryString ? "?" + queryString : "");
+    window.history.replaceState(null, "", newUrl);
+  }
+
 
   function formatRupiah(angka) {
     return "Rp " + Number(angka).toLocaleString("id-ID");
