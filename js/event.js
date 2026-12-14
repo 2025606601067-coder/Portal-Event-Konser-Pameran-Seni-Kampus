@@ -189,4 +189,24 @@
   });
 
   renderEvents();
+  document.addEventListener("keydown", function (e) {
+    const activeTag = document.activeElement ? document.activeElement.tagName.toLowerCase() : "";
+    const isTyping = activeTag === "input" || activeTag === "select" || activeTag === "textarea";
+
+    if (e.key === "/" && !isTyping) {
+      e.preventDefault();
+      searchInput.focus();
+    } else if (e.key === "Escape" && document.activeElement === searchInput && searchInput.value !== "") {
+      searchInput.value = "";
+      renderEvents();
+    }
+  });
+
+  const backToTopLink = document.querySelector(".back-to-top");
+  if (backToTopLink) {
+    backToTopLink.addEventListener("click", function (e) {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
 })();
