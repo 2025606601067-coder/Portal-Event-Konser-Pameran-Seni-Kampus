@@ -66,7 +66,8 @@
     if (!ev.tiers || ev.tiers.length === 0) return 0;
     return ev.tiers.reduce(function (sum, t) { return sum + t.quota; }, 0);
   }
-
+  applyFiltersFromURL();
+  
   function renderEvents() {
     const keyword = (searchInput.value || "").trim().toLowerCase();
     const category = categorySelect.value;
