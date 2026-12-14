@@ -1,1 +1,87 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daftar Event &amp; Pameran | Panggung Kampus</title>
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#konten-utama">Langsung ke daftar event</a>
 
+  <header class="site-topbar">
+    <div class="container topbar-inner">
+      <a class="brand-mark" href="./index.html">Panggung Kampus</a>
+      <nav aria-label="Navigasi utama">
+        <ul class="nav-list">
+          <li><a href="./index.html">Beranda</a></li>
+          <li><a href="./event.html" aria-current="page">Event</a></li>
+          <li><a href="./detail.html">Detail</a></li>
+          <li><a href="./tiket.html">Tiket</a></li>
+          <li><a href="./tentang.html">Tentang</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="konten-utama" class="container">
+    <h1>Katalog Konser, Pameran Seni, dan Teater</h1>
+    <p>
+      Gunakan penyaring kategori, ketersediaan kuota, atau pencarian kata kunci untuk menemukan pertunjukan sesuai jadwal kunjungan Anda.
+    </p>
+
+    <form class="filter-bar" id="event-filter-form" aria-label="Penyaring daftar acara">
+      <div class="field-group">
+        <label for="filter-search">Cari Judul atau Lokasi</label>
+        <input type="text" id="filter-search" name="search" placeholder="Contoh: Akustik, Galeri, Teater">
+      </div>
+
+      <div class="field-group">
+        <label for="filter-category">Kategori Acara</label>
+        <select id="filter-category" name="category">
+          <option value="semua">Semua Kategori</option>
+          <option value="Konser Musik">Konser Musik</option>
+          <option value="Pameran Seni">Pameran Seni</option>
+          <option value="Pertunjukan &amp; Teater">Pertunjukan &amp; Teater</option>
+        </select>
+      </div>
+
+      <div class="field-group">
+        <label for="filter-quota">Status Kuota</label>
+        <select id="filter-quota" name="quota">
+          <option value="semua">Semua Status</option>
+          <option value="terbatas">Kuota Terbatas (&le; 150)</option>
+          <option value="banyak">Kuota Masih Banyak (&gt; 150)</option>
+        </select>
+      </div>
+
+      <div class="field-group">
+        <label for="filter-sort">Urutkan Jadwal</label>
+        <select id="filter-sort" name="sort">
+          <option value="tanggal">Tanggal Terdekat</option>
+          <option value="harga-rendah">Harga Tiket Terendah</option>
+          <option value="harga-tinggi">Harga Tiket Tertinggi</option>
+        </select>
+      </div>
+    </form>
+
+    <p class="results-status" id="results-status" aria-live="polite">Memuat daftar acara kampus...</p>
+
+    <section class="catalog-grid" id="event-catalog-grid" aria-label="Hasil daftar event">
+      <noscript>
+        <p>Aktifkan JavaScript pada peramban untuk menggunakan fitur penyaringan interaktif.</p>
+      </noscript>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Panggung Kampus &copy; 2027. Katalog Resmi Agenda Seni Mahasiswa.</span>
+      <span><a href="./tiket.html">Menuju Halaman Pemesanan Tiket</a></span>
+    </div>
+  </footer>
+
+  <script src="./js/data.js"></script>
+  <script src="./js/event.js"></script>
+</body>
+</html>
