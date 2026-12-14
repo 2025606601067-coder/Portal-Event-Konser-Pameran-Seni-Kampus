@@ -7,6 +7,20 @@
   const filterForm = document.getElementById("event-filter-form");
   const statusEl = document.getElementById("results-status");
   const gridEl = document.getElementById("event-catalog-grid");
+  const scheduleSelect = document.getElementById("filter-schedule");
+
+  function isWeekendEvent(ev) {
+    if (ev.sortDate) {
+      const parsed = new Date(ev.sortDate + "T00:00:00");
+      if (!isNaN(parsed.getTime())) {
+        const day = parsed.getDay();
+        return day === 0 || day === 6;
+      }
+    }
+    const text = (ev.dateText || "").toLowerCase();
+    return text.indexOf("sabtu") !== -1 || text.indexOf("minggu") !== -1;
+  }
+
 
   function formatRupiah(angka) {
     return "Rp " + Number(angka).toLocaleString("id-ID");
@@ -27,6 +41,7 @@
     const category = categorySelect.value;
     const quotaFilter = quotaSelect.value;
     const sortBy = sortSelect.value;
+    const scheduleFilter = scheduleSelect ? scheduleSelect.value : "semua";
 
     const filtered = events.filter(function (ev) {
       const totalQuota = getTotalQuota(ev);
@@ -122,17 +137,3 @@
 
   renderEvents();
 })();
-
-  const scheduleSelect = document.getElementById("filter-schedule");
-
-  function isWeekendEvent(ev) {
-    if (ev.sortDate) {
-      const parsed = new Date(ev.sortDate + "T00:00:00");
-      if (!isNaN(parsed.getTime())) {
-        const day = parsed.getDay();
-        return day === 0 || day === 6;
-      }
-    }
-    const text = (ev.dateText || "").toLowerCase();
-    return text.indexOf("sabtu") !== -1 || text.indexOf("minggu") !== -1;
-  }
