@@ -10,6 +10,7 @@ window.PORTAL_EVENTS = [
     organizer: "UKM Musik dan Paduan Suara Mahasiswa",
     image: "./assets/images/event-gema-akustik.jpg",
     imageCaption: "Dokumentasi panggung akustik Auditorium Utama Gedung C (Rasio 16:9)",
+    featured: false,
     summary: "Pertunjukan musik akustik dan folk dari empat unit band mahasiswa dengan tata suara intim di auditorium utama.",
     description: [
       "Gema Akustik Malam Minggu mempertemukan penulis lagu mahasiswa dan ansambel akustik lintas fakultas dalam satu panggung berkapasitas terbatas.",
@@ -43,6 +44,7 @@ window.PORTAL_EVENTS = [
     organizer: "Himpunan Mahasiswa Desain dan Seni Rupa",
     image: "./assets/images/event-pameran-rupa.jpg",
     imageCaption: "Ruang pamer lukisan, seni grafis, dan instalasi ruang di Galeri Lantai 2 (Rasio 16:9)",
+    featured: false,
     summary: "Pameran 28 karya lukis, cetak saring, dan instalasi arsip visual yang merekam perubahan lanskap permukiman sekitar kampus.",
     description: [
       "Batas Kota dan Ingatan Ruang menghimpun karya tugas studio dan riset lapangan 28 perupa muda selama dua semester terakhir.",
@@ -75,6 +77,7 @@ window.PORTAL_EVENTS = [
     organizer: "Teater Garis Lurus Kampus",
     image: "./assets/images/event-teater-stasiun.jpg",
     imageCaption: "Latihan tata panggung dan pencahayaan naskah Ruang Tunggu Stasiun Terakhir (Rasio 16:9)",
+    featured: false,
     summary: "Naskah drama realis satu babak tentang lima penumpang kereta malam yang tertahan hujan badai di peron perbatasan.",
     description: [
       "Dipentaskan tanpa jeda selama 105 menit, naskah asli karya anggota Teater Garis Lurus ini menyoroti percakapan antarpenumpang dengan latar bunyi hujan dan pengumuman peron secara langsung.",
@@ -105,7 +108,9 @@ window.PORTAL_EVENTS = [
     venue: "Aula Besar Rektorat",
     organizer: "Orkestra Mahasiswa dan Komunitas Karawitan",
     image: "./assets/images/event-orkestra-nusantara.jpg",
+    featuredImage: "./assets/images/sorotan-utama.jpg",
     imageCaption: "Formasi ansambel gesek dan tiup Orkestra Mahasiswa di Aula Besar Rektorat (Rasio 16:9)",
+    featured: true,
     summary: "Kolaborasi 42 pemusik orkestra kamar dengan instrumen gamelan dan vokal paduan suara membawakan aransemen lagu daerah.",
     description: [
       "Konser ini menyajikan delapan repertoar baru yang memadukan tangga nada pelog dan slendro ke dalam format kuartet gesek, alat tiup kayu, dan perkusi simfonik.",
@@ -138,6 +143,7 @@ window.PORTAL_EVENTS = [
     organizer: "Klub Fotografi Lensa Kampus",
     image: "./assets/images/event-fotografi-analog.jpg",
     imageCaption: "Deretan cetakan foto hitam putih proses kamar gelap di Selasar Timur (Rasio 16:9)",
+    featured: false,
     summary: "Pameran 65 karya cetak perak gelatin dari negatif film 35mm dan medium format beserta demonstrasi cuci film manual.",
     description: [
       "Seluruh foto yang dipajang diproses secara manual di ruang gelap laboratorium fotografi kampus tanpa penyuntingan digital.",
@@ -168,6 +174,7 @@ window.PORTAL_EVENTS = [
     organizer: "Komunitas Sastra dan Kolektif Synth Kampus",
     image: "./assets/images/event-puisi-bunyi.jpg",
     imageCaption: "Panggung terbuka Amphitheater Taman Kampus saat sesi pembacaan puisi malam (Rasio 16:9)",
+    featured: false,
     summary: "Pertemuan pembacaan puisi kontemporer dengan komposisi synthesizer modular dan proyeksi teks langsung di ruang terbuka.",
     description: [
       "Delapan penyair mahasiswa membacakan antologi bertema kehidupan urban dan ingatan masa kuliah dengan iringan tekstur bunyi elektronik secara langsung.",
@@ -189,3 +196,68 @@ window.PORTAL_EVENTS = [
     ]
   }
 ];
+
+(function () {
+  const STORAGE_KEY = "panggung_kampus_bookings_v1";
+
+  window.PORTAL_EVENTS.forEach(function (ev) {
+    ev.tiers.forEach(function (tier) {
+      if (typeof tier.baseQuota !== "number") {
+        tier.baseQuota = tier.quota;
+      }
+    });
+  });
+
+  function syncEventQuotas() {
+    let bookings = [];
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      bookings = raw ? JSON.parse(raw) : [];
+    } catch (err) {
+      bookings = [];
+    }
+
+    window.PORTAL_EVENTS.forEach(function (ev) {
+      ev.tiers.forEach(function (tier) {
+        const used = bookings
+          .filter(function (b) {
+            return b.eventId === ev.id && (b.tierCode === tier.code || b.tierName === tier.name);
+          })
+          .reduce(function (sum, b) {
+            return sum + (Number(b.qty) || 0);
+          }, 0);
+        tier.quota = Math.max(0, tier.baseQuota - used);
+      });
+    });
+  }
+
+  function formatRupiah(angka) {
+    return "Rp " + Number(angka).toLocaleString("id-ID");
+  }
+
+  function getMinPrice(ev) {
+    if (!ev.tiers || ev.tiers.length === 0) return 0;
+    return Math.min.apply(null, ev.tiers.map(function (t) { return t.price; }));
+  }
+
+  function getMaxPrice(ev) {
+    if (!ev.tiers || ev.tiers.length === 0) return 0;
+    return Math.max.apply(null, ev.tiers.map(function (t) { return t.price; }));
+  }
+
+  function getTotalQuota(ev) {
+    if (!ev.tiers || ev.tiers.length === 0) return 0;
+    return ev.tiers.reduce(function (sum, t) { return sum + t.quota; }, 0);
+  }
+
+  window.PORTAL_HELPERS = {
+    STORAGE_KEY: STORAGE_KEY,
+    syncEventQuotas: syncEventQuotas,
+    formatRupiah: formatRupiah,
+    getMinPrice: getMinPrice,
+    getMaxPrice: getMaxPrice,
+    getTotalQuota: getTotalQuota
+  };
+
+  syncEventQuotas();
+})();
