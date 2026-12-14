@@ -45,63 +45,15 @@
 
       <aside class="next-up-panel" aria-labelledby="judul-agenda-terdekat">
         <h2 id="judul-agenda-terdekat">Tiga Agenda Terdekat</h2>
-        <ul class="next-up-list">
-          <li>
-            <a href="./detail.html?id=gema-akustik-kampus">Gema Akustik Malam Minggu: Edisi Indie dan Folk</a>
-            <span class="meta-inline">Sabtu, 16 Jan 2027 | Auditorium Gedung C | Mulai Rp 35.000</span>
-          </li>
-          <li>
-            <a href="./detail.html?id=pameran-rupa-batas-kota">Pameran Seni Rupa: Batas Kota dan Ingatan Ruang</a>
-            <span class="meta-inline">22 - 25 Jan 2027 | Galeri Perpustakaan | Mulai Rp 15.000</span>
-          </li>
-          <li>
-            <a href="./detail.html?id=pentas-teater-ruang-tunggu">Pentas Teater: Ruang Tunggu Stasiun Terakhir</a>
-            <span class="meta-inline">Sabtu, 30 Jan 2027 | Teater Tertutup PKM | Mulai Rp 25.000</span>
-          </li>
+        <ul class="next-up-list" id="home-next-up-list">
+          <li>Memuat agenda terdekat...</li>
         </ul>
       </aside>
     </section>
 
-    <section class="section-block" aria-labelledby="judul-sorotan-utama">
-      <h2 id="judul-sorotan-utama">Sorotan Utama Bulan Ini: Konser Kamar Simfoni Muda Nusantara</h2>
-
-      <figure class="media-slot ratio-wide">
-        <img
-          src="./assets/images/sorotan-utama.jpg"
-          alt="Panggung utama konser kamar dan ansambel orkestra mahasiswa di Aula Besar Rektorat"
-          width="1260"
-          height="540"
-          onerror="this.parentElement.classList.add('is-missing')"
-        >
-      </figure>
-
-      <p>
-        Kolaborasi 42 pemusik orkestra kamar bersama komunitas karawitan dan paduan suara mahasiswa membawakan delapan aransemen lagu daerah Nusantara di Aula Besar Rektorat.
-      </p>
-
-      <div class="spec-strip">
-        <div class="spec-cell">
-          <strong>Waktu Pelaksanaan</strong>
-          <span>Sabtu, 6 Februari 2027, 19.00 WIB</span>
-        </div>
-        <div class="spec-cell">
-          <strong>Lokasi Gedung</strong>
-          <span>Aula Besar Rektorat Lantai 1</span>
-        </div>
-        <div class="spec-cell">
-          <strong>Kuota Tersisa</strong>
-          <span>90 Reguler / 24 Kursi VIP</span>
-        </div>
-        <div class="spec-cell">
-          <strong>Harga Tiket</strong>
-          <span>Rp 40.000 - Rp 75.000</span>
-        </div>
-      </div>
-
-      <div class="action-row">
-        <a class="btn btn-primary" href="./tiket.html?event=konser-orkestra-simfoni-muda">Pesan Tiket Konser Kamar</a>
-        <a class="btn" href="./detail.html?id=konser-orkestra-simfoni-muda">Baca Susunan Repertoar</a>
-      </div>
+    <section class="section-block" id="home-featured-section" aria-labelledby="judul-sorotan-utama">
+      <h2 id="judul-sorotan-utama">Sorotan Utama Bulan Ini</h2>
+      <p>Memuat sorotan acara utama...</p>
     </section>
 
     <section class="section-block" aria-labelledby="judul-direktori-jadwal">
@@ -122,72 +74,9 @@
               <th scope="col">Tindakan</th>
             </tr>
           </thead>
-          <tbody>
+          <tbody id="home-schedule-body">
             <tr>
-              <td>16 Jan 2027</td>
-              <td><strong>Gema Akustik Malam Minggu</strong></td>
-              <td>Konser Musik</td>
-              <td>Auditorium Gedung C</td>
-              <td>Rp 35.000</td>
-              <td class="table-actions">
-                <a class="btn btn-small" href="./detail.html?id=gema-akustik-kampus">Detail</a>
-                <a class="btn btn-primary btn-small" href="./tiket.html?event=gema-akustik-kampus">Tiket</a>
-              </td>
-            </tr>
-            <tr>
-              <td>22 - 25 Jan 2027</td>
-              <td><strong>Pameran Seni Rupa: Batas Kota</strong></td>
-              <td>Pameran Seni</td>
-              <td>Galeri Perpustakaan</td>
-              <td>Rp 15.000</td>
-              <td class="table-actions">
-                <a class="btn btn-small" href="./detail.html?id=pameran-rupa-batas-kota">Detail</a>
-                <a class="btn btn-primary btn-small" href="./tiket.html?event=pameran-rupa-batas-kota">Tiket</a>
-              </td>
-            </tr>
-            <tr>
-              <td>30 Jan 2027</td>
-              <td><strong>Pentas Teater: Ruang Tunggu</strong></td>
-              <td>Pertunjukan &amp; Teater</td>
-              <td>Teater Tertutup PKM</td>
-              <td>Rp 25.000</td>
-              <td class="table-actions">
-                <a class="btn btn-small" href="./detail.html?id=pentas-teater-ruang-tunggu">Detail</a>
-                <a class="btn btn-primary btn-small" href="./tiket.html?event=pentas-teater-ruang-tunggu">Tiket</a>
-              </td>
-            </tr>
-            <tr>
-              <td>6 Feb 2027</td>
-              <td><strong>Konser Kamar: Simfoni Muda</strong></td>
-              <td>Konser Musik</td>
-              <td>Aula Besar Rektorat</td>
-              <td>Rp 40.000</td>
-              <td class="table-actions">
-                <a class="btn btn-small" href="./detail.html?id=konser-orkestra-simfoni-muda">Detail</a>
-                <a class="btn btn-primary btn-small" href="./tiket.html?event=konser-orkestra-simfoni-muda">Tiket</a>
-              </td>
-            </tr>
-            <tr>
-              <td>12 - 14 Feb 2027</td>
-              <td><strong>Eksibisi Fotografi Analog</strong></td>
-              <td>Pameran Seni</td>
-              <td>Selasar Gedung Komunikasi</td>
-              <td>Rp 10.000</td>
-              <td class="table-actions">
-                <a class="btn btn-small" href="./detail.html?id=eksibisi-fotografi-analog">Detail</a>
-                <a class="btn btn-primary btn-small" href="./tiket.html?event=eksibisi-fotografi-analog">Tiket</a>
-              </td>
-            </tr>
-            <tr>
-              <td>19 Feb 2027</td>
-              <td><strong>Malam Puisi dan Bunyi Eksperimental</strong></td>
-              <td>Pertunjukan &amp; Teater</td>
-              <td>Amphitheater Taman Kampus</td>
-              <td>Rp 20.000</td>
-              <td class="table-actions">
-                <a class="btn btn-small" href="./detail.html?id=malam-puisi-dan-musik-eksperimental">Detail</a>
-                <a class="btn btn-primary btn-small" href="./tiket.html?event=malam-puisi-dan-musik-eksperimental">Tiket</a>
-              </td>
+              <td colspan="6">Memuat jadwal acara kampus...</td>
             </tr>
           </tbody>
         </table>
@@ -223,5 +112,7 @@
       <span>Kontak Panitia: sekretariat@panggungkampus.ac.id</span>
     </div>
   </footer>
+
+  <script src="./js/data.js"></script>
 </body>
 </html>
