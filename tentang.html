@@ -1,1 +1,117 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tentang Portal &amp; Tim Pengembang | Panggung Kampus</title>
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#konten-utama">Langsung ke informasi tentang portal</a>
 
+  <header class="site-topbar">
+    <div class="container topbar-inner">
+      <a class="brand-mark" href="./index.html">Panggung Kampus</a>
+      <nav aria-label="Navigasi utama">
+        <ul class="nav-list">
+          <li><a href="./index.html">Beranda</a></li>
+          <li><a href="./event.html">Event</a></li>
+          <li><a href="./detail.html">Detail</a></li>
+          <li><a href="./tiket.html">Tiket</a></li>
+          <li><a href="./tentang.html" aria-current="page">Tentang</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="konten-utama" class="container">
+    <h1>Tentang Panggung Kampus dan Tim Pengembang</h1>
+    <p>
+      Panggung Kampus dikembangkan sebagai sarana informasi terpusat bagi unit kegiatan mahasiswa, himpunan jurusan, dan komunitas seni untuk memublikasikan agenda pertunjukan sekaligus mengelola reservasi tiket pengunjung secara tertib.
+    </p>
+
+    <section class="section-block split-60-40" aria-labelledby="judul-tata-tertib">
+      <div>
+        <h2 id="judul-tata-tertib">Standar Kurasi dan Tata Tertib Pengunjung</h2>
+        <ul class="step-list">
+          <li><strong>Verifikasi Jadwal Resmi:</strong> Seluruh konser, pameran rupa, dan pementasan teater yang tayang telah melalui konfirmasi penggunaan ruangan gedung kampus.</li>
+          <li><strong>Ketepatan Waktu Masuk Ruangan:</strong> Penonton pertunjukan panggung tertutup diharapkan hadir di depan pintu auditorium minimal 20 menit sebelum sesi dimulai.</li>
+          <li><strong>Etika Ruang Galeri:</strong> Pengunjung pameran seni rupa dan fotografi analog dilarang menyentuh permukaan karya atau menggunakan lampu kilat kamera di dalam ruang pamer.</li>
+          <li><strong>Transparansi Kuota Tiket:</strong> Kapasitas kursi tiap kategori disesuaikan dengan batas keselamatan ruangan yang ditetapkan pengelola gedung.</li>
+        </ul>
+      </div>
+
+      <aside class="info-box" aria-labelledby="judul-kontak-sekretariat">
+        <h2 id="judul-kontak-sekretariat">Kontak dan Koordinasi Acara</h2>
+        <p>
+          Organisasi mahasiswa yang ingin mendaftarkan jadwal konser atau pameran dapat mengirimkan proposal ringkas ke meja sekretariat.
+        </p>
+        <p>
+          <strong>Alamat:</strong> Gedung Pusat Kegiatan Mahasiswa (PKM) Ruang 104<br>
+          <strong>Email:</strong> sekretariat@panggungkampus.ac.id<br>
+          <strong>Telepon:</strong> (021) 555-0194
+        </p>
+      </aside>
+    </section>
+
+    <section class="section-block" aria-labelledby="judul-tim-pengembang">
+      <h2 id="judul-tim-pengembang">Pembagian Tanggung Jawab Tim Pengembang</h2>
+      <p>
+        Proyek web ini dibangun secara kolaboratif oleh lima anggota tim dengan pembagian berkas antarmuka dan skrip fungsional sebagai berikut.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">No</th>
+              <th scope="col">Nama Anggota</th>
+              <th scope="col">File Tanggung Jawab</th>
+              <th scope="col">Cakupan Pengembangan</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td><strong>Sihab</strong></td>
+              <td><code>index.html</code></td>
+              <td>Struktur beranda utama, sorotan agenda pilihan, tabel jadwal semester, dan alur reservasi pengunjung.</td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td><strong>Sahal</strong></td>
+              <td><code>event.html</code>, <code>js/event.js</code></td>
+              <td>Katalog lengkap acara serta logika pencarian kata kunci, penyaringan kategori, filter kuota, dan pengurutan jadwal.</td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td><strong>Fauzan</strong></td>
+              <td><code>detail.html</code>, <code>js/detail.js</code></td>
+              <td>Halaman detail dinamis berbasis parameter URL, susunan rundown sesi, daftar penampil, dan pemilih acara cepat.</td>
+            </tr>
+            <tr>
+              <td>4</td>
+              <td><strong>Revianda</strong></td>
+              <td><code>tiket.html</code>, <code>js/tiket.js</code></td>
+              <td>Formulir reservasi tiket interaktif, kalkulasi harga dan kode promo real-time, penerbitan E-Tiket digital, serta riwayat lokal.</td>
+            </tr>
+            <tr>
+              <td>5</td>
+              <td><strong>Rivan</strong></td>
+              <td><code>tentang.html</code>, <code>README.md</code></td>
+              <td>Halaman profil portal, tata tertib pengunjung, tabel pembagian tugas tim, serta dokumentasi teknis proyek.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Panggung Kampus &copy; 2027. Dikembangkan oleh Sihab, Sahal, Fauzan, Revianda, dan Rivan.</span>
+      <span><a href="./index.html">Kembali ke Beranda</a></span>
+    </div>
+  </footer>
+</body>
+</html>
