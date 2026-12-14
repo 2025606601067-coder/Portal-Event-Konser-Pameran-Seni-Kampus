@@ -1,89 +1,134 @@
 (function () {
   const events = Array.isArray(window.PORTAL_EVENTS) ? window.PORTAL_EVENTS : [];
-  if (events.length === 0) return;
-
-  const params = new URLSearchParams(window.location.search);
-  const requestedId = params.get("id");
-
-  const currentEvent =
-    events.find(function (item) {
-      return item.id === requestedId;
-    }) || events[0];
+  const helpers = window.PORTAL_HELPERS;
+  const searchInput = document.getElementById("filter-search");
+  const categorySelect = document.getElementById("filter-category");
+  const quotaSelect = document.getElementById("filter-quota");
+  const sortSelect = document.getElementById("filter-sort");
+  const filterForm = document.getElementById("event-filter-form");
+  const statusEl = document.getElementById("results-status");
+  const gridEl = document.getElementById("event-catalog-grid");
 
   function formatRupiah(angka) {
-    return "Rp " + Number(angka).toLocaleString("id-ID");
+    return helpers ? helpers.formatRupiah(angka) : "Rp " + Number(angka).toLocaleString("id-ID");
   }
 
-  document.title = currentEvent.title + " | Panggung Kampus";
-  document.getElementById("detail-title").textContent = currentEvent.title;
-  document.getElementById("detail-subtitle").textContent =
-    currentEvent.category + " | Diselenggarakan oleh " + currentEvent.organizer;
+  function getMinPrice(ev) {
+    if (!ev.tiers || ev.tiers.length === 0) return 0;
+    return Math.min.apply(null, ev.tiers.map(function (t) { return t.price; }));
+  }
 
-  const figureEl = document.getElementById("detail-figure");
-  const imgEl = document.getElementById("detail-image");
-  figureEl.classList.remove("is-missing");
-  imgEl.src = currentEvent.image;
-  imgEl.alt = currentEvent.title;
-  document.getElementById("detail-caption").textContent =
-    currentEvent.image + " | " + currentEvent.imageCaption;
+  function getTotalQuota(ev) {
+    if (!ev.tiers || ev.tiers.length === 0) return 0;
+    return ev.tiers.reduce(function (sum, t) { return sum + t.quota; }, 0);
+  }
 
-  const descContainer = document.getElementById("detail-description");
-  descContainer.innerHTML = currentEvent.description
-    .map(function (paragraph) {
-      return "<p>" + paragraph + "</p>";
-    })
-    .join("");
+  function renderEvents() {
+    if (helpers) helpers.syncEventQuotas();
 
-  const rundownBody = document.getElementById("detail-rundown-body");
-  rundownBody.innerHTML = currentEvent.rundown
-    .map(function (row) {
-      return "<tr><td><strong>" + row.time + "</strong></td><td>" + row.agenda + "</td></tr>";
-    })
-    .join("");
+    const keyword = (searchInput.value || "").trim().toLowerCase();
+    const category = categorySelect.value;
+    const quotaFilter = quotaSelect.value;
+    const sortBy = sortSelect.value;
 
-  const performersList = document.getElementById("detail-performers");
-  performersList.innerHTML = currentEvent.performers
-    .map(function (person) {
-      return "<li>" + person + "</li>";
-    })
-    .join("");
+    const filtered = events.filter(function (ev) {
+      const totalQuota = getTotalQuota(ev);
+      const matchCategory = category === "semua" || ev.category === category;
+      const matchQuota =
+        quotaFilter === "semua" ||
+        (quotaFilter === "terbatas" && totalQuota <= 150) ||
+        (quotaFilter === "banyak" && totalQuota > 150);
 
-  const metaEl = document.getElementById("detail-meta");
-  metaEl.innerHTML =
-    "<dt>Tanggal</dt><dd>" + currentEvent.dateText + "</dd>" +
-    "<dt>Waktu</dt><dd>" + currentEvent.timeText + "</dd>" +
-    "<dt>Lokasi</dt><dd>" + currentEvent.venue + "</dd>" +
-    "<dt>Panitia</dt><dd>" + currentEvent.organizer + "</dd>";
+      const searchableText = [
+        ev.title,
+        ev.category,
+        ev.venue,
+        ev.organizer,
+        ev.summary
+      ].join(" ").toLowerCase();
 
-  const tiersEl = document.getElementById("detail-tiers");
-  tiersEl.innerHTML = currentEvent.tiers
-    .map(function (tier) {
-      return (
-        "<li>" +
-          "<div>" +
-            "<strong>" + tier.name + "</strong><br>" +
-            "<span class="meta-inline">" + tier.note + " (Sisa " + tier.quota + " tiket)</span>" +
+      const matchKeyword = keyword === "" || searchableText.indexOf(keyword) !== -1;
+      return matchCategory && matchQuota && matchKeyword;
+    });
+
+    filtered.sort(function (a, b) {
+      if (sortBy === "harga-rendah") {
+        return getMinPrice(a) - getMinPrice(b);
+      }
+      if (sortBy === "harga-tinggi") {
+        return getMinPrice(b) - getMinPrice(a);
+      }
+      return a.sortDate.localeCompare(b.sortDate);
+    });
+
+    statusEl.textContent = "Menampilkan " + filtered.length + " dari " + events.length + " agenda terdaftar.";
+
+    if (filtered.length === 0) {
+      gridEl.innerHTML =
+        '<article class="catalog-item">' +
+          "<h2>Tidak Ada Acara yang Cocok</h2>" +
+          "<p>Kata kunci atau kombinasi filter yang dipilih belum memiliki jadwal. Atur ulang filter untuk melihat seluruh daftar acara.</p>" +
+          '<div class="action-row">' +
+            '<button type="button" class="btn btn-primary" id="reset-filter-btn">Atur Ulang Filter</button>' +
           "</div>" +
-          "<strong>" + formatRupiah(tier.price) + "</strong>" +
-        "</li>"
-      );
-    })
-    .join("");
+        "</article>";
 
-  const bookLink = document.getElementById("detail-book-link");
-  bookLink.href = "./tiket.html?event=" + encodeURIComponent(currentEvent.id);
+      const resetBtn = document.getElementById("reset-filter-btn");
+      if (resetBtn) {
+        resetBtn.addEventListener("click", function () {
+          filterForm.reset();
+          renderEvents();
+        });
+      }
+      return;
+    }
 
-  const switcherEl = document.getElementById("detail-event-switcher");
-  switcherEl.innerHTML = events
-    .map(function (ev) {
-      const isCurrent = ev.id === currentEvent.id;
+    gridEl.innerHTML = filtered.map(function (ev) {
+      const minPrice = getMinPrice(ev);
+      const totalQuota = getTotalQuota(ev);
+      const quotaClass = totalQuota <= 145 ? ' class="quota-alert"' : "";
+      const quotaLabel = totalQuota === 0
+        ? "Kuota Habis"
+        : (totalQuota <= 145 ? totalQuota + " kursi tersisa (Terbatas)" : totalQuota + " tiket tersedia");
+
+      const bookAction = totalQuota > 0
+        ? '<a class="btn btn-primary" href="./tiket.html?event=' + encodeURIComponent(ev.id) + '">Pesan Tiket</a>'
+        : "";
+
       return (
-        "<li>" +
-          '<a href="./detail.html?id=' + encodeURIComponent(ev.id) + '" aria-current="' + (isCurrent ? "true" : "false") + '">' +
-            ev.title +
-          "</a>" +
-        "</li>"
+        '<article class="catalog-item">' +
+          "<h2>" + ev.title + "</h2>" +
+          '<figure class="media-slot ratio-16-10">' +
+            '<img src="' + ev.image + '" alt="' + ev.title + '" width="800" height="500" loading="lazy" onerror="this.parentElement.classList.add(\'is-missing\')">' +
+            "<figcaption>" + ev.image + " (Rasio 16:10)</figcaption>" +
+          "</figure>" +
+          "<p>" + ev.summary + "</p>" +
+          '<dl class="meta-pairs">' +
+            "<dt>Kategori</dt><dd>" + ev.category + "</dd>" +
+            "<dt>Jadwal</dt><dd>" + ev.dateText + " (" + ev.timeText + ")</dd>" +
+            "<dt>Lokasi</dt><dd>" + ev.venue + "</dd>" +
+            "<dt>Kuota</dt><dd" + quotaClass + ">" + quotaLabel + "</dd>" +
+            "<dt>Harga Mulai</dt><dd>" + formatRupiah(minPrice) + "</dd>" +
+          "</dl>" +
+          '<div class="action-row">' +
+            '<a class="btn" href="./detail.html?id=' + encodeURIComponent(ev.id) + '">Lihat Detail</a>' +
+            bookAction +
+          "</div>" +
+        "</article>"
       );
-    })
-    .join("");
+    }).join("");
+  }
+
+  filterForm.addEventListener("submit", function (e) {
+    e.preventDefault();
+    renderEvents();
+  });
+
+  searchInput.addEventListener("input", renderEvents);
+  categorySelect.addEventListener("change", renderEvents);
+  quotaSelect.addEventListener("change", renderEvents);
+  sortSelect.addEventListener("change", renderEvents);
+  window.addEventListener("storage", renderEvents);
+
+  renderEvents();
 })();
