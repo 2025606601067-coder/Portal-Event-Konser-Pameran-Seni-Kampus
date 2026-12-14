@@ -29,31 +29,7 @@
     <p>
       Gunakan penyaring kategori, ketersediaan kuota, atau pencarian kata kunci untuk menemukan pertunjukan sesuai jadwal kunjungan Anda.
     </p>
-    <section class="event-highlights" aria-label="Ringkasan agenda kampus">
-      <div class="highlight-card">
-        <span class="highlight-label">Kategori Utama</span>
-        <strong class="highlight-value">Musik, Seni Rupa &amp; Teater</strong>
-      </div>
-      <div class="highlight-card">
-        <span class="highlight-label">Area Pertunjukan</span>
-        <strong class="highlight-value">Auditorium, Galeri &amp; Taman Budaya</strong>
-      </div>
-      <div class="highlight-card">
-        <span class="highlight-label">Akses Masuk</span>
-        <strong class="highlight-value">Mahasiswa &amp; Umum</strong>
-      </div>
-    </section>
 
-    <div class="quota-legend" aria-label="Keterangan status kuota">
-      <span class="legend-item">
-        <span class="legend-dot legend-dot--banyak" aria-hidden="true"></span>
-        Kuota Masih Banyak (&gt; 150 kursi)
-      </span>
-      <span class="legend-item">
-        <span class="legend-dot legend-dot--terbatas" aria-hidden="true"></span>
-        Kuota Terbatas (&le; 150 kursi)
-      </span>
-    </div>
     <form class="filter-bar" id="event-filter-form" aria-label="Penyaring daftar acara">
       <div class="field-group">
         <label for="filter-search">Cari Judul atau Lokasi</label>
@@ -87,20 +63,6 @@
           <option value="harga-tinggi">Harga Tiket Tertinggi</option>
         </select>
       </div>
-      <div class="field-group">
-        <label for="filter-schedule">Waktu Pelaksanaan</label>
-        <select id="filter-schedule" name="schedule">
-          <option value="semua">Semua Hari</option>
-          <option value="weekday">Hari Kerja (Senin - Jumat)</option>
-          <option value="weekend">Akhir Pekan (Sabtu - Minggu)</option>
-        </select>
-      </div>
-
-      <div class="field-group filter-actions">
-        <button type="reset" class="btn-reset-filter" id="btn-reset-filter">
-          Reset Penyaring
-        </button>
-      </div>
     </form>
 
     <p class="results-status" id="results-status" aria-live="polite">Memuat daftar acara kampus...</p>
@@ -110,19 +72,6 @@
         <p>Aktifkan JavaScript pada peramban untuk menggunakan fitur penyaringan interaktif.</p>
       </noscript>
     </section>
-
-    <section class="visitor-guide" aria-labelledby="judul-panduan-kunjungan">
-      <h2 id="judul-panduan-kunjungan">Panduan Kunjungan Acara</h2>
-      <ul class="visitor-guide-list">
-        <li>Datang minimal 30 menit sebelum pertunjukan dimulai untuk proses verifikasi tiket.</li>
-        <li>Siapkan e-tiket dari halaman Pemesanan Tiket serta Kartu Tanda Mahasiswa (jika berlaku tarif khusus).</li>
-        <li>Perubahan jadwal atau ruang pertunjukan akan diperbarui langsung pada halaman katalog ini.</li>
-      </ul>
-    </section>
-
-    <div class="back-to-top-wrap">
-      <a class="back-to-top" href="#konten-utama">Kembali ke atas &uarr;</a>
-    </div>
   </main>
 
   <footer class="site-footer">
