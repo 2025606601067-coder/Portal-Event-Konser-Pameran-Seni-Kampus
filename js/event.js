@@ -122,3 +122,17 @@
 
   renderEvents();
 })();
+
+  const scheduleSelect = document.getElementById("filter-schedule");
+
+  function isWeekendEvent(ev) {
+    if (ev.sortDate) {
+      const parsed = new Date(ev.sortDate + "T00:00:00");
+      if (!isNaN(parsed.getTime())) {
+        const day = parsed.getDay();
+        return day === 0 || day === 6;
+      }
+    }
+    const text = (ev.dateText || "").toLowerCase();
+    return text.indexOf("sabtu") !== -1 || text.indexOf("minggu") !== -1;
+  }
