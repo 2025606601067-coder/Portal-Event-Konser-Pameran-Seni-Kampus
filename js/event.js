@@ -58,9 +58,14 @@
         ev.organizer,
         ev.summary
       ].join(" ").toLowerCase();
+      const weekend = isWeekendEvent(ev);
+      const matchSchedule =
+        scheduleFilter === "semua" ||
+        (scheduleFilter === "weekend" && weekend) ||
+        (scheduleFilter === "weekday" && !weekend);
 
       const matchKeyword = keyword === "" || searchableText.indexOf(keyword) !== -1;
-      return matchCategory && matchQuota && matchKeyword;
+      return matchCategory && matchQuota && matchKeyword && matchSchedule;
     });
 
     filtered.sort(function (a, b) {
@@ -133,7 +138,14 @@
   searchInput.addEventListener("input", renderEvents);
   categorySelect.addEventListener("change", renderEvents);
   quotaSelect.addEventListener("change", renderEvents);
-  sortSelect.addEventListener("change", renderEvents);
+  sortSelect.addEventListener("change", renderEvents);  
+  if (scheduleSelect) {
+    scheduleSelect.addEventListener("change", renderEvents);
+  }
+
+  filterForm.addEventListener("reset", function () {
+    setTimeout(renderEvents, 0);
+  });
 
   renderEvents();
 })();
