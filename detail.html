@@ -1,1 +1,94 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detail Acara &amp; Susunan Sesi | Panggung Kampus</title>
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#konten-utama">Langsung ke detail acara</a>
 
+  <header class="site-topbar">
+    <div class="container topbar-inner">
+      <a class="brand-mark" href="./index.html">Panggung Kampus</a>
+      <nav aria-label="Navigasi utama">
+        <ul class="nav-list">
+          <li><a href="./index.html">Beranda</a></li>
+          <li><a href="./event.html">Event</a></li>
+          <li><a href="./detail.html" aria-current="page">Detail</a></li>
+          <li><a href="./tiket.html">Tiket</a></li>
+          <li><a href="./tentang.html">Tentang</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="konten-utama" class="container">
+    <h1 id="detail-title">Detail Pertunjukan dan Informasi Ruangan</h1>
+    <p id="detail-subtitle">Memuat informasi lengkap acara yang dipilih...</p>
+
+    <div class="detail-grid" id="detail-workspace">
+      <article id="detail-main-article">
+        <figure class="media-slot ratio-16-9" id="detail-figure">
+          <img id="detail-image" src="./assets/images/event-gema-akustik.jpg" alt="Dokumentasi acara kampus" width="960" height="540" onerror="this.parentElement.classList.add('is-missing')">
+          <figcaption id="detail-caption">Jalur gambar acara (Rasio 16:9)</figcaption>
+        </figure>
+
+        <section class="section-block" aria-labelledby="judul-deskripsi-acara">
+          <h2 id="judul-deskripsi-acara">Deskripsi Kuratorial dan Teknis Acara</h2>
+          <div id="detail-description"></div>
+        </section>
+
+        <section class="section-block" aria-labelledby="judul-rundown-acara">
+          <h2 id="judul-rundown-acara">Susunan Sesi dan Waktu Pelaksanaan</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Pukul</th>
+                  <th scope="col">Agenda Sesi</th>
+                </tr>
+              </thead>
+              <tbody id="detail-rundown-body"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="section-block" aria-labelledby="judul-penampil-acara">
+          <h2 id="judul-penampil-acara">Penampil, Kurator, dan Tim Produksi</h2>
+          <ul class="step-list" id="detail-performers"></ul>
+        </section>
+      </article>
+
+      <aside class="detail-sidebar" aria-labelledby="judul-panel-tiket">
+        <h2 id="judul-panel-tiket">Ringkasan Jadwal dan Kategori Tiket</h2>
+        <dl class="meta-pairs" id="detail-meta"></dl>
+
+        <h3>Pilihan Kategori Tiket</h3>
+        <ul class="tier-list" id="detail-tiers"></ul>
+
+        <div class="action-row">
+          <a class="btn btn-primary" id="detail-book-link" href="./tiket.html">Lanjut ke Pemesanan Tiket</a>
+          <a class="btn" href="./event.html">Kembali ke Katalog</a>
+        </div>
+
+        <section class="section-block" aria-labelledby="judul-ganti-acara">
+          <h2 id="judul-ganti-acara">Lihat Detail Acara Lainnya</h2>
+          <ul class="switcher-list" id="detail-event-switcher"></ul>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Panggung Kampus &copy; 2027. Informasi Resmi Acara &amp; Gedung Pertunjukan.</span>
+      <span><a href="./event.html">Daftar Semua Event</a></span>
+    </div>
+  </footer>
+
+  <script src="./js/data.js"></script>
+  <script src="./js/detail.js"></script>
+</body>
+</html>
