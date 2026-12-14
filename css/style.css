@@ -465,7 +465,6 @@ select {
   }
 }
 
-/* === Commit 2: Ringkasan Agenda & Legenda Kuota === */
 .event-highlights {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
