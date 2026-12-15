@@ -148,7 +148,6 @@
       </div>
       <p class="pk-ext-meta" id="pk-ext-filter-status">Menunggu data jadwal dimuat...</p>
     </section>
-    <!-- === AKHIR FITUR BARU 1 === -->
 
     <section class="section-block" aria-labelledby="judul-direktori-jadwal">
       <h2 id="judul-direktori-jadwal">Direktori Lengkap Jadwal Januari - Februari 2027</h2>
@@ -177,7 +176,6 @@
       </div>
     </section>
 
-    <!-- === FITUR BARU 2: PENGINGAT & SIMPAN ACARA FAVORIT === -->
     <section class="section-block" aria-labelledby="pk-ext-judul-pengingat">
       <h2 id="pk-ext-judul-pengingat">Daftar Pengingat Acara Saya</h2>
       <p>
@@ -203,7 +201,6 @@
         <li class="pk-ext-meta">Belum ada acara yang disimpan.</li>
       </ul>
     </section>
-    <!-- === AKHIR FITUR BARU 2 === -->
 
     <section class="section-block split-60-40" aria-labelledby="judul-alur-reservasi">
       <div>
@@ -227,7 +224,6 @@
       </aside>
     </section>
 
-    <!-- === FITUR BARU 3: FAQ CEPAT PANITIA === -->
     <section class="section-block pk-ext-faq" aria-labelledby="pk-ext-judul-faq">
       <h2 id="pk-ext-judul-faq">Pertanyaan Umum Pengunjung (FAQ)</h2>
       <details>
@@ -247,7 +243,6 @@
         <p>Hubungi sekretariat@panggungkampus.ac.id atau datang langsung ke meja informasi panitia.</p>
       </details>
     </section>
-    <!-- === AKHIR FITUR BARU 3 === -->
   </main>
 
   <footer class="site-footer">
@@ -257,7 +252,6 @@
     </div>
   </footer>
 
-  <!-- === FITUR BARU: TOMBOL KEMBALI KE ATAS (MEMAKAI KELAS .btn ASLI) === -->
   <button type="button" id="pk-ext-back-top" class="btn btn-primary pk-ext-back-top" hidden>
     Ke Atas ↑
   </button>
@@ -265,7 +259,6 @@
   <script src="./js/data.js"></script>
   <script src="./js/index.js"></script>
 
-  <!-- === FITUR BARU: SKRIP TERISOLASI (TIDAK MENGUBAH data.js / index.js) === -->
   <script>
     (function () {
       'use strict';
@@ -291,7 +284,6 @@
         });
       }
 
-      // 1. Sinkronisasi filter kategori & daftar pilih pengingat dari tabel
       function syncFromTable() {
         var rows = getDataRows();
         var categories = [];
@@ -368,7 +360,6 @@
         syncFromTable();
       }
 
-      // 2. Pengingat Acara (localStorage)
       function loadReminders() {
         try {
           return JSON.parse(localStorage.getItem(STORAGE_REMINDERS) || '[]');
@@ -446,7 +437,6 @@
 
       renderReminders();
 
-      // 3. Tombol Kembali ke Atas
       window.addEventListener('scroll', function () {
         backTopBtn.hidden = window.scrollY < 300;
       });
@@ -456,6 +446,5 @@
       });
     })();
   </script>
-  <!-- === AKHIR FITUR BARU: SKRIP === -->
 </body>
 </html>
