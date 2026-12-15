@@ -107,7 +107,7 @@ window.PORTAL_EVENTS = [
     timeText: "19.00 - 21.30 WIB",
     venue: "Aula Besar Rektorat",
     organizer: "Orkestra Mahasiswa dan Komunitas Karawitan",
-    image: "./assets/images/event-orkestra-nusantara.jpg",
+    image:"./assets/images/sorotan-utama.jpg",
     featuredImage: "./assets/images/sorotan-utama.jpg",
     imageCaption: "Formasi ansambel gesek dan tiup Orkestra Mahasiswa di Aula Besar Rektorat (Rasio 16:9)",
     featured: true,
