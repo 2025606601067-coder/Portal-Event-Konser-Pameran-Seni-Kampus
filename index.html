@@ -4,147 +4,115 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Panggung Kampus | Portal Event, Konser &amp; Pameran Seni</title>
-  <!-- Bootstrap 5.3 CSS -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
-  <!-- CSS Kustom Anda (diletakkan setelah Bootstrap agar bisa menimpa jika diperlukan) -->
   <link rel="stylesheet" href="./css/style.css">
 </head>
-<body class="bg-light text-dark d-flex flex-column min-vh-100">
-  <a class="skip-link visually-hidden-focusable position-absolute top-0 start-0 p-2 bg-dark text-white z-3" href="#konten-utama">Langsung ke konten utama</a>
+<body>
+  <a class="skip-link" href="#konten-utama">Langsung ke konten utama</a>
 
-  <header class="site-topbar navbar navbar-expand-lg navbar-light bg-white border-bottom sticky-top shadow-sm">
+  <header class="site-topbar">
     <div class="container topbar-inner">
-      <a class="brand-mark navbar-brand fw-bold fs-4 text-primary" href="./index.html">Panggung Kampus</a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navigasiUtama" aria-controls="navigasiUtama" aria-expanded="false" aria-label="Buka navigasi">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      <nav class="collapse navbar-collapse justify-content-end" id="navigasiUtama" aria-label="Navigasi utama">
-        <ul class="nav-list navbar-nav gap-lg-2">
-          <li class="nav-item"><a class="nav-link active fw-semibold" href="./index.html" aria-current="page">Beranda</a></li>
-          <li class="nav-item"><a class="nav-link" href="./event.html">Event</a></li>
-          <li class="nav-item"><a class="nav-link" href="./detail.html">Detail</a></li>
-          <li class="nav-item"><a class="nav-link" href="./tiket.html">Tiket</a></li>
-          <li class="nav-item"><a class="nav-link" href="./tentang.html">Tentang</a></li>
+      <a class="brand-mark" href="./index.html">Panggung Kampus</a>
+      <nav aria-label="Navigasi utama">
+        <ul class="nav-list">
+          <li><a href="./index.html" aria-current="page">Beranda</a></li>
+          <li><a href="./event.html">Event</a></li>
+          <li><a href="./detail.html">Detail</a></li>
+          <li><a href="./tiket.html">Tiket</a></li>
+          <li><a href="./tentang.html">Tentang</a></li>
         </ul>
       </nav>
     </div>
   </header>
 
-  <main id="konten-utama" class="container py-5 flex-grow-1">
-    <h1 class="display-5 fw-bold mb-3">Portal Event, Konser, dan Pameran Seni Kampus</h1>
-    <hr class="masthead-rule border-primary border-2 opacity-75 mb-5">
+  <main id="konten-utama" class="container">
+    <h1>Portal Event, Konser, dan Pameran Seni Kampus</h1>
+    <hr class="masthead-rule">
 
-    <section class="lead-asymmetric row g-4 align-items-stretch mb-5" aria-labelledby="judul-ringkasan-portal">
-      <div class="col-lg-7">
-        <div class="lead-copy card border-0 shadow-sm rounded-4 h-100 p-4 p-md-5">
-          <h2 id="judul-ringkasan-portal" class="h3 fw-bold mb-3">Jadwal Pertunjukan dan Galeri Mahasiswa Semester Genap 2027</h2>
-          <p class="text-secondary">
-            Panggung Kampus menghimpun jadwal resmi konser musik mahasiswa, pameran seni rupa, eksibisi fotografi, dan pementasan teater di lingkungan kampus dalam satu direktori terpadu.
-          </p>
-          <p class="text-secondary mb-4">
-            Pengunjung dapat memeriksa ketersediaan kursi tiap gedung, membaca susunan acara secara rinci, dan menerbitkan kode reservasi tiket secara mandiri tanpa antre di loket.
-          </p>
-          <div class="action-row d-flex flex-wrap gap-2 mt-auto">
-            <a class="btn btn-primary btn-lg px-4" href="./event.html">Jelajahi Semua Event</a>
-            <a class="btn btn-outline-dark btn-lg px-4" href="./tiket.html">Pesan Tiket Sekarang</a>
-          </div>
+    <section class="lead-asymmetric" aria-labelledby="judul-ringkasan-portal">
+      <div class="lead-copy">
+        <h2 id="judul-ringkasan-portal">Jadwal Pertunjukan dan Galeri Mahasiswa Semester Genap 2027</h2>
+        <p>
+          Panggung Kampus menghimpun jadwal resmi konser musik mahasiswa, pameran seni rupa, eksibisi fotografi, dan pementasan teater di lingkungan kampus dalam satu direktori terpadu.
+        </p>
+        <p>
+          Pengunjung dapat memeriksa ketersediaan kursi tiap gedung, membaca susunan acara secara rinci, dan menerbitkan kode reservasi tiket secara mandiri tanpa antre di loket.
+        </p>
+        <div class="action-row">
+          <a class="btn btn-primary" href="./event.html">Jelajahi Semua Event</a>
+          <a class="btn" href="./tiket.html">Pesan Tiket Sekarang</a>
         </div>
       </div>
 
-      <aside class="col-lg-5" aria-labelledby="judul-agenda-terdekat">
-        <div class="next-up-panel card bg-dark text-white border-0 shadow-sm rounded-4 h-100 p-4">
-          <div class="d-flex justify-content-between align-items-center border-bottom border-secondary pb-3 mb-3">
-            <h2 id="judul-agenda-terdekat" class="h4 fw-bold mb-0">Tiga Agenda Terdekat</h2>
-            <span class="badge bg-danger rounded-pill">Terbaru</span>
-          </div>
-          <ul class="next-up-list list-unstyled d-grid gap-2 mb-0" id="home-next-up-list">
-            <li class="p-3 rounded-3 bg-white bg-opacity-10 text-light">Memuat agenda terdekat...</li>
-          </ul>
-        </div>
+      <aside class="next-up-panel" aria-labelledby="judul-agenda-terdekat">
+        <h2 id="judul-agenda-terdekat">Tiga Agenda Terdekat</h2>
+        <ul class="next-up-list" id="home-next-up-list">
+          <li>Memuat agenda terdekat...</li>
+        </ul>
       </aside>
     </section>
 
-    <section class="section-block card border-0 shadow-sm rounded-4 p-4 p-md-5 mb-5" id="home-featured-section" aria-labelledby="judul-sorotan-utama">
-      <h2 id="judul-sorotan-utama" class="h3 fw-bold mb-3">Sorotan Utama Bulan Ini</h2>
-      <p class="text-secondary mb-0">Memuat sorotan acara utama...</p>
+    <section class="section-block" id="home-featured-section" aria-labelledby="judul-sorotan-utama">
+      <h2 id="judul-sorotan-utama">Sorotan Utama Bulan Ini</h2>
+      <p>Memuat sorotan acara utama...</p>
     </section>
 
-    <section class="section-block mb-5" aria-labelledby="judul-direktori-jadwal">
-      <h2 id="judul-direktori-jadwal" class="h3 fw-bold mb-2">Direktori Lengkap Jadwal Januari - Februari 2027</h2>
-      <p class="text-secondary mb-4">
+    <section class="section-block" aria-labelledby="judul-direktori-jadwal">
+      <h2 id="judul-direktori-jadwal">Direktori Lengkap Jadwal Januari - Februari 2027</h2>
+      <p>
         Pilih tautan detail untuk melihat daftar penampil dan denah ruangan, atau klik tombol tiket untuk langsung menghitung biaya pemesanan.
       </p>
 
-      <div class="table-wrap table-responsive bg-white rounded-4 shadow-sm border">
-        <table class="table table-hover align-middle mb-0">
-          <thead class="table-light">
+      <div class="table-wrap">
+        <table>
+          <thead>
             <tr>
-              <th scope="col" class="py-3 px-3">Tanggal</th>
-              <th scope="col" class="py-3 px-3">Nama Acara</th>
-              <th scope="col" class="py-3 px-3">Kategori</th>
-              <th scope="col" class="py-3 px-3">Lokasi</th>
-              <th scope="col" class="py-3 px-3">Tiket Mulai</th>
-              <th scope="col" class="py-3 px-3">Tindakan</th>
+              <th scope="col">Tanggal</th>
+              <th scope="col">Nama Acara</th>
+              <th scope="col">Kategori</th>
+              <th scope="col">Lokasi</th>
+              <th scope="col">Tiket Mulai</th>
+              <th scope="col">Tindakan</th>
             </tr>
           </thead>
           <tbody id="home-schedule-body">
             <tr>
-              <td colspan="6" class="text-center text-secondary py-4">Memuat jadwal acara kampus...</td>
+              <td colspan="6">Memuat jadwal acara kampus...</td>
             </tr>
           </tbody>
         </table>
       </div>
     </section>
 
-    <section class="section-block split-60-40 row g-4 align-items-start" aria-labelledby="judul-alur-reservasi">
-      <div class="col-lg-7">
-        <h2 id="judul-alur-reservasi" class="h3 fw-bold mb-3">Alur Pemesanan Tiket Pengunjung</h2>
-        <ol class="step-list list-group list-group-numbered shadow-sm rounded-4">
-          <li class="list-group-item d-flex align-items-start p-3">
-            <div class="ms-2">
-              <strong class="d-block">Pilih agenda dan kategori tempat duduk:</strong>
-              <span class="text-secondary">Buka halaman Event atau Detail untuk membandingkan fasilitas tiket reguler, tribun, maupun paket lokakarya.</span>
-            </div>
-          </li>
-          <li class="list-group-item d-flex align-items-start p-3">
-            <div class="ms-2">
-              <strong class="d-block">Isi identitas pemesan di formulir tiket:</strong>
-              <span class="text-secondary">Masukkan nama lengkap, nomor identitas atau NIM, serta jumlah tiket (maksimal 5 tiket per transaksi).</span>
-            </div>
-          </li>
-          <li class="list-group-item d-flex align-items-start p-3">
-            <div class="ms-2">
-              <strong class="d-block">Tunjukkan kode E-Tiket di pintu masuk:</strong>
-              <span class="text-secondary">Simpan kode booking yang diterbitkan sistem untuk dipindai panitia 30 menit sebelum acara dimulai.</span>
-            </div>
-          </li>
+    <section class="section-block split-60-40" aria-labelledby="judul-alur-reservasi">
+      <div>
+        <h2 id="judul-alur-reservasi">Alur Pemesanan Tiket Pengunjung</h2>
+        <ol class="step-list">
+          <li><strong>Pilih agenda dan kategori tempat duduk:</strong> Buka halaman Event atau Detail untuk membandingkan fasilitas tiket reguler, tribun, maupun paket lokakarya.</li>
+          <li><strong>Isi identitas pemesan di formulir tiket:</strong> Masukkan nama lengkap, nomor identitas atau NIM, serta jumlah tiket (maksimal 5 tiket per transaksi).</li>
+          <li><strong>Tunjukkan kode E-Tiket di pintu masuk:</strong> Simpan kode booking yang diterbitkan sistem untuk dipindai panitia 30 menit sebelum acara dimulai.</li>
         </ol>
       </div>
 
-      <aside class="col-lg-5" aria-labelledby="judul-loket-fisik">
-        <div class="info-box card border-0 border-start border-4 border-primary shadow-sm rounded-4 p-4">
-          <h2 id="judul-loket-fisik" class="h4 fw-bold mb-3">Layanan Loket Sekretariat</h2>
-          <p class="text-secondary">
-            Pengunjung umum maupun rombongan sekolah yang memerlukan bantuan pemesanan langsung dapat mendatangi meja informasi panitia.
-          </p>
-          <p class="mb-0 text-secondary">
-            <strong class="text-dark">Lokasi:</strong> Lobi Gedung Pusat Kegiatan Mahasiswa (PKM), Lantai 1.<br>
-            <strong class="text-dark">Jam Layanan:</strong> Senin - Jumat, pukul 09.00 - 16.00 WIB.
-          </p>
-        </div>
+      <aside class="info-box" aria-labelledby="judul-loket-fisik">
+        <h2 id="judul-loket-fisik">Layanan Loket Sekretariat</h2>
+        <p>
+          Pengunjung umum maupun rombongan sekolah yang memerlukan bantuan pemesanan langsung dapat mendatangi meja informasi panitia.
+        </p>
+        <p>
+          <strong>Lokasi:</strong> Lobi Gedung Pusat Kegiatan Mahasiswa (PKM), Lantai 1.<br>
+          <strong>Jam Layanan:</strong> Senin - Jumat, pukul 09.00 - 16.00 WIB.
+        </p>
       </aside>
     </section>
   </main>
 
-  <footer class="site-footer bg-dark text-light py-4 mt-auto">
-    <div class="container footer-inner d-flex flex-column flex-md-row justify-content-between align-items-center gap-2 small">
+  <footer class="site-footer">
+    <div class="container footer-inner">
       <span>Panggung Kampus &copy; 2027. Sekretariat Unit Kesenian &amp; Acara Mahasiswa.</span>
-      <span class="text-secondary">Kontak Panitia: sekretariat@panggungkampus.ac.id</span>
+      <span>Kontak Panitia: sekretariat@panggungkampus.ac.id</span>
     </div>
   </footer>
 
-  <!-- Bootstrap 5.3 JS Bundle (dibutuhkan untuk tombol menu mobile) -->
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
   <script src="./js/data.js"></script>
   <script src="./js/index.js"></script>
 </body>
