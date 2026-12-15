@@ -3,8 +3,82 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Panggung Kampus | Portal Event, Konser &amp; Pameran Seni</title>
+  <title>Panggung Kampus | Portal Event, Konser & Pameran Seni</title>
   <link rel="stylesheet" href="./css/style.css">
+
+  <!-- === FITUR BARU: TATA LETAK SAJA (TANPA MENGUBAH WARNA ASLI) === -->
+  <style id="pk-ext-styles">
+    .pk-ext-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      margin-top: 0.75rem;
+    }
+    .pk-ext-input,
+    .pk-ext-select {
+      padding: 0.55rem 0.8rem;
+      border-radius: 6px;
+      font: inherit;
+    }
+    .pk-ext-input {
+      flex: 1 1 220px;
+    }
+    .pk-ext-select {
+      flex: 0 1 220px;
+    }
+    .pk-ext-btn {
+      cursor: pointer;
+      font: inherit;
+    }
+    .pk-ext-meta {
+      margin: 0.65rem 0 0;
+      font-size: 0.92rem;
+      opacity: 0.8;
+    }
+    .pk-ext-reminder-list {
+      list-style: none;
+      padding: 0;
+      margin: 1rem 0 0;
+      display: grid;
+      gap: 0.65rem;
+    }
+    .pk-ext-reminder-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.75rem 0.9rem;
+      border: 1px solid currentColor;
+      border-radius: 8px;
+    }
+    .pk-ext-reminder-item small {
+      display: block;
+      opacity: 0.8;
+    }
+    .pk-ext-faq details {
+      padding: 0.65rem 0;
+      border-bottom: 1px solid currentColor;
+    }
+    .pk-ext-faq summary {
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .pk-ext-faq details p {
+      margin: 0.45rem 0 0;
+    }
+    .pk-ext-back-top {
+      position: fixed;
+      right: 1.25rem;
+      bottom: 1.25rem;
+      z-index: 999;
+      cursor: pointer;
+    }
+    .pk-ext-back-top[hidden] {
+      display: none;
+    }
+  </style>
+  <!-- === AKHIR FITUR BARU: TATA LETAK === -->
 </head>
 <body>
   <a class="skip-link" href="#konten-utama">Langsung ke konten utama</a>
@@ -56,6 +130,29 @@
       <p>Memuat sorotan acara utama...</p>
     </section>
 
+    <!-- === FITUR BARU 1: PENCARIAN & FILTER CEPAT JADWAL === -->
+    <section class="section-block" aria-labelledby="pk-ext-judul-filter">
+      <h2 id="pk-ext-judul-filter">Cari & Saring Jadwal Acara</h2>
+      <div class="pk-ext-controls">
+        <label class="skip-link" for="pk-ext-search">Cari nama acara atau lokasi</label>
+        <input
+          type="search"
+          id="pk-ext-search"
+          class="pk-ext-input"
+          placeholder="Cari nama acara, lokasi, atau tanggal..."
+        >
+        <label class="skip-link" for="pk-ext-category">Filter kategori acara</label>
+        <select id="pk-ext-category" class="pk-ext-select">
+          <option value="">Semua Kategori</option>
+        </select>
+        <button type="button" id="pk-ext-reset-filter" class="btn pk-ext-btn">
+          Reset
+        </button>
+      </div>
+      <p class="pk-ext-meta" id="pk-ext-filter-status">Menunggu data jadwal dimuat...</p>
+    </section>
+    <!-- === AKHIR FITUR BARU 1 === -->
+
     <section class="section-block" aria-labelledby="judul-direktori-jadwal">
       <h2 id="judul-direktori-jadwal">Direktori Lengkap Jadwal Januari - Februari 2027</h2>
       <p>
@@ -83,6 +180,34 @@
       </div>
     </section>
 
+    <!-- === FITUR BARU 2: PENGINGAT & SIMPAN ACARA FAVORIT === -->
+    <section class="section-block" aria-labelledby="pk-ext-judul-pengingat">
+      <h2 id="pk-ext-judul-pengingat">Daftar Pengingat Acara Saya</h2>
+      <p>
+        Simpan jadwal acara yang ingin Anda hadiri ke perangkat ini agar tidak terlewat.
+      </p>
+      <div class="pk-ext-controls">
+        <label class="skip-link" for="pk-ext-event-picker">Pilih acara dari jadwal</label>
+        <select id="pk-ext-event-picker" class="pk-ext-select" style="flex: 1 1 240px;">
+          <option value="">Pilih acara dari direktori...</option>
+        </select>
+        <label class="skip-link" for="pk-ext-reminder-note">Catatan pengingat</label>
+        <input
+          type="text"
+          id="pk-ext-reminder-note"
+          class="pk-ext-input"
+          placeholder="Catatan opsional (misal: bareng teman kelas)"
+        >
+        <button type="button" id="pk-ext-save-reminder" class="btn btn-primary pk-ext-btn">
+          Simpan Acara
+        </button>
+      </div>
+      <ul class="pk-ext-reminder-list" id="pk-ext-reminder-list">
+        <li class="pk-ext-meta">Belum ada acara yang disimpan.</li>
+      </ul>
+    </section>
+    <!-- === AKHIR FITUR BARU 2 === -->
+
     <section class="section-block split-60-40" aria-labelledby="judul-alur-reservasi">
       <div>
         <h2 id="judul-alur-reservasi">Alur Pemesanan Tiket Pengunjung</h2>
@@ -104,16 +229,236 @@
         </p>
       </aside>
     </section>
+
+    <!-- === FITUR BARU 3: FAQ CEPAT PANITIA === -->
+    <section class="section-block pk-ext-faq" aria-labelledby="pk-ext-judul-faq">
+      <h2 id="pk-ext-judul-faq">Pertanyaan Umum Pengunjung (FAQ)</h2>
+      <details>
+        <summary>Berapa batas maksimal pemesanan tiket?</summary>
+        <p>Setiap transaksi dapat memesan maksimal 5 tiket menggunakan identitas atau NIM pemesan.</p>
+      </details>
+      <details>
+        <summary>Kapan E-Tiket mulai dipindai panitia?</summary>
+        <p>Pintu masuk dan pemindaian kode booking dibuka 30 menit sebelum acara dimulai.</p>
+      </details>
+      <details>
+        <summary>Di mana lokasi layanan loket langsung?</summary>
+        <p>Graha Ahmad Dahlan, buka Senin - Jumat pukul 09.00 - 16.00 WIB.</p>
+      </details>
+      <details>
+        <summary>Bagaimana jika rombongan sekolah ingin mendaftar?</summary>
+        <p>Hubungi sekretariat@panggungkampus.ac.id atau datang langsung ke meja informasi panitia.</p>
+      </details>
+    </section>
+    <!-- === AKHIR FITUR BARU 3 === -->
   </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <span>Panggung Kampus &copy; 2027. Sekretariat Unit Kesenian &amp; Acara Mahasiswa UNIVERSITAS MUHAMMADIYAH PRINGSEWU.</span>
+      <span>Panggung Kampus © 2027. Sekretariat Unit Kesenian & Acara Mahasiswa UNIVERSITAS MUHAMMADIYAH PRINGSEWU.</span>
       <span>Kontak Panitia: sekretariat@panggungkampus.ac.id</span>
     </div>
   </footer>
 
+  <!-- === FITUR BARU: TOMBOL KEMBALI KE ATAS (MEMAKAI KELAS .btn ASLI) === -->
+  <button type="button" id="pk-ext-back-top" class="btn btn-primary pk-ext-back-top" hidden>
+    Ke Atas ↑
+  </button>
+
   <script src="./js/data.js"></script>
   <script src="./js/index.js"></script>
+
+  <!-- === FITUR BARU: SKRIP TERISOLASI (TIDAK MENGUBAH data.js / index.js) === -->
+  <script>
+    (function () {
+      'use strict';
+
+      var scheduleBody = document.getElementById('home-schedule-body');
+      var searchInput = document.getElementById('pk-ext-search');
+      var categorySelect = document.getElementById('pk-ext-category');
+      var resetFilterBtn = document.getElementById('pk-ext-reset-filter');
+      var filterStatus = document.getElementById('pk-ext-filter-status');
+
+      var eventPicker = document.getElementById('pk-ext-event-picker');
+      var reminderNote = document.getElementById('pk-ext-reminder-note');
+      var saveReminderBtn = document.getElementById('pk-ext-save-reminder');
+      var reminderList = document.getElementById('pk-ext-reminder-list');
+
+      var backTopBtn = document.getElementById('pk-ext-back-top');
+      var STORAGE_REMINDERS = 'pk_ext_saved_reminders_v1';
+
+      function getDataRows() {
+        if (!scheduleBody) return [];
+        return Array.prototype.slice.call(scheduleBody.querySelectorAll('tr')).filter(function (row) {
+          return row.cells && row.cells.length >= 4;
+        });
+      }
+
+      // 1. Sinkronisasi filter kategori & daftar pilih pengingat dari tabel
+      function syncFromTable() {
+        var rows = getDataRows();
+        var categories = [];
+        var prevCategory = categorySelect.value;
+
+        eventPicker.innerHTML = '<option value="">Pilih acara dari direktori...</option>';
+
+        rows.forEach(function (row) {
+          var tanggal = row.cells[0].textContent.trim();
+          var nama = row.cells[1].textContent.trim();
+          var kategori = row.cells[2].textContent.trim();
+          var lokasi = row.cells[3].textContent.trim();
+
+          if (kategori && categories.indexOf(kategori) === -1) {
+            categories.push(kategori);
+          }
+
+          var opt = document.createElement('option');
+          opt.value = JSON.stringify({ tanggal: tanggal, nama: nama, lokasi: lokasi });
+          opt.textContent = nama + ' (' + tanggal + ')';
+          eventPicker.appendChild(opt);
+        });
+
+        categorySelect.innerHTML = '<option value="">Semua Kategori</option>';
+        categories.sort().forEach(function (cat) {
+          var opt = document.createElement('option');
+          opt.value = cat;
+          opt.textContent = cat;
+          categorySelect.appendChild(opt);
+        });
+
+        if (categories.indexOf(prevCategory) !== -1) {
+          categorySelect.value = prevCategory;
+        }
+
+        applyFilter();
+      }
+
+      function applyFilter() {
+        var rows = getDataRows();
+        var keyword = (searchInput.value || '').trim().toLowerCase();
+        var selectedCat = categorySelect.value;
+        var visibleCount = 0;
+
+        rows.forEach(function (row) {
+          var rowText = row.textContent.toLowerCase();
+          var rowCat = row.cells[2].textContent.trim();
+          var matchKeyword = !keyword || rowText.indexOf(keyword) !== -1;
+          var matchCategory = !selectedCat || rowCat === selectedCat;
+          var show = matchKeyword && matchCategory;
+
+          row.style.display = show ? '' : 'none';
+          if (show) visibleCount += 1;
+        });
+
+        if (rows.length === 0) {
+          filterStatus.textContent = 'Belum ada baris jadwal yang dimuat.';
+        } else {
+          filterStatus.textContent = 'Menampilkan ' + visibleCount + ' dari ' + rows.length + ' jadwal acara.';
+        }
+      }
+
+      searchInput.addEventListener('input', applyFilter);
+      categorySelect.addEventListener('change', applyFilter);
+      resetFilterBtn.addEventListener('click', function () {
+        searchInput.value = '';
+        categorySelect.value = '';
+        applyFilter();
+      });
+
+      if (scheduleBody) {
+        var observer = new MutationObserver(syncFromTable);
+        observer.observe(scheduleBody, { childList: true });
+        syncFromTable();
+      }
+
+      // 2. Pengingat Acara (localStorage)
+      function loadReminders() {
+        try {
+          return JSON.parse(localStorage.getItem(STORAGE_REMINDERS) || '[]');
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveReminders(items) {
+        try {
+          localStorage.setItem(STORAGE_REMINDERS, JSON.stringify(items));
+        } catch (e) {}
+      }
+
+      function renderReminders() {
+        var items = loadReminders();
+        reminderList.innerHTML = '';
+
+        if (!items.length) {
+          var empty = document.createElement('li');
+          empty.className = 'pk-ext-meta';
+          empty.textContent = 'Belum ada acara yang disimpan.';
+          reminderList.appendChild(empty);
+          return;
+        }
+
+        items.forEach(function (item, index) {
+          var li = document.createElement('li');
+          li.className = 'pk-ext-reminder-item';
+
+          var info = document.createElement('div');
+          var title = document.createElement('strong');
+          title.textContent = item.nama;
+          var detail = document.createElement('small');
+          detail.textContent = item.tanggal + ' • ' + item.lokasi + (item.note ? ' — Catatan: ' + item.note : '');
+
+          info.appendChild(title);
+          info.appendChild(detail);
+
+          var delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'btn pk-ext-btn';
+          delBtn.textContent = 'Hapus';
+          delBtn.addEventListener('click', function () {
+            var updated = loadReminders();
+            updated.splice(index, 1);
+            saveReminders(updated);
+            renderReminders();
+          });
+
+          li.appendChild(info);
+          li.appendChild(delBtn);
+          reminderList.appendChild(li);
+        });
+      }
+
+      saveReminderBtn.addEventListener('click', function () {
+        if (!eventPicker.value) {
+          eventPicker.focus();
+          return;
+        }
+        var selected = JSON.parse(eventPicker.value);
+        var items = loadReminders();
+        items.push({
+          nama: selected.nama,
+          tanggal: selected.tanggal,
+          lokasi: selected.lokasi,
+          note: (reminderNote.value || '').trim()
+        });
+        saveReminders(items);
+        reminderNote.value = '';
+        eventPicker.value = '';
+        renderReminders();
+      });
+
+      renderReminders();
+
+      // 3. Tombol Kembali ke Atas
+      window.addEventListener('scroll', function () {
+        backTopBtn.hidden = window.scrollY < 300;
+      });
+
+      backTopBtn.addEventListener('click', function () {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    })();
+  </script>
+  <!-- === AKHIR FITUR BARU: SKRIP === -->
 </body>
 </html>
