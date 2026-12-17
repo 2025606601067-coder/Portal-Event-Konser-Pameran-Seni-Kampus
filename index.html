@@ -169,16 +169,6 @@
       font-size: 0.85rem;
       cursor: pointer;
     }
-    html.pk-ext2-dark {
-      filter: invert(0.92) hue-rotate(180deg);
-      background-color: #111;
-    }
-    html.pk-ext2-dark img,
-    html.pk-ext2-dark picture,
-    html.pk-ext2-dark video,
-    html.pk-ext2-dark svg {
-      filter: invert(1) hue-rotate(180deg);
-    }
   </style>
 </head>
 <body>
@@ -430,12 +420,11 @@
     Ke Atas ↑
   </button>
 
-  <!-- [TAMBAHAN FITUR BARU] Toolbar Aksesibilitas & Mode Gelap -->
+  <!-- [TAMBAHAN FITUR BARU] Toolbar Aksesibilitas -->
   <div class="pk-ext2-a11y-bar" role="region" aria-label="Pengaturan tampilan">
     <button type="button" id="pk-ext2-font-dec" title="Perkecil ukuran teks">A-</button>
     <button type="button" id="pk-ext2-font-reset" title="Ukuran teks normal">A</button>
     <button type="button" id="pk-ext2-font-inc" title="Perbesar ukuran teks">A+</button>
-    <button type="button" id="pk-ext2-theme-toggle" title="Ganti mode warna">Mode Gelap</button>
   </div>
 
   <script src="./js/data.js"></script>
@@ -655,9 +644,7 @@
       var fontDecBtn = document.getElementById('pk-ext2-font-dec');
       var fontResetBtn = document.getElementById('pk-ext2-font-reset');
       var fontIncBtn = document.getElementById('pk-ext2-font-inc');
-      var themeToggleBtn = document.getElementById('pk-ext2-theme-toggle');
 
-      var STORAGE_THEME = 'pk_ext2_dark_mode_v1';
       var STORAGE_FONT = 'pk_ext2_font_scale_v1';
       var cachedEvents = [];
 
@@ -906,20 +893,7 @@
         updateStatsAndTools();
       }
 
-      // Kontrol Aksesibilitas & Mode Gelap
-      function applyTheme(isDark) {
-        if (isDark) {
-          document.documentElement.classList.add('pk-ext2-dark');
-          themeToggleBtn.textContent = 'Mode Terang';
-        } else {
-          document.documentElement.classList.remove('pk-ext2-dark');
-          themeToggleBtn.textContent = 'Mode Gelap';
-        }
-        try {
-          localStorage.setItem(STORAGE_THEME, isDark ? '1' : '0');
-        } catch (e) {}
-      }
-
+      // Kontrol Aksesibilitas
       function applyFontScale(scale) {
         var clamped = Math.max(85, Math.min(125, scale));
         document.documentElement.style.fontSize = clamped + '%';
@@ -931,15 +905,10 @@
 
       var currentScale = 100;
       try {
-        var savedTheme = localStorage.getItem(STORAGE_THEME);
-        if (savedTheme === '1') applyTheme(true);
         var savedFont = parseInt(localStorage.getItem(STORAGE_FONT), 10);
         if (!isNaN(savedFont)) currentScale = applyFontScale(savedFont);
       } catch (e) {}
 
-      themeToggleBtn.addEventListener('click', function () {
-        applyTheme(!document.documentElement.classList.contains('pk-ext2-dark'));
-      });
       fontDecBtn.addEventListener('click', function () {
         currentScale = applyFontScale(currentScale - 10);
       });
