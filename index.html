@@ -77,6 +77,109 @@
       display: none;
     }
   </style>
+
+  <!-- [TAMBAHAN FITUR BARU] Style terpisah (pk-ext2) -->
+  <style id="pk-ext2-styles">
+    .pk-ext2-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 0.85rem;
+      margin-top: 0.85rem;
+    }
+    .pk-ext2-stat-card {
+      padding: 0.9rem 1rem;
+      border: 1px solid currentColor;
+      border-radius: 8px;
+    }
+    .pk-ext2-stat-label {
+      display: block;
+      font-size: 0.85rem;
+      opacity: 0.8;
+    }
+    .pk-ext2-stat-value {
+      display: block;
+      margin-top: 0.25rem;
+      font-size: 1.35rem;
+      font-weight: 700;
+    }
+    .pk-ext2-panel-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+      margin-top: 0.85rem;
+    }
+    .pk-ext2-box {
+      padding: 1rem;
+      border: 1px solid currentColor;
+      border-radius: 8px;
+    }
+    .pk-ext2-box h3 {
+      margin-top: 0;
+    }
+    .pk-ext2-field {
+      display: grid;
+      gap: 0.35rem;
+      margin-top: 0.75rem;
+    }
+    .pk-ext2-field select,
+    .pk-ext2-field input {
+      padding: 0.55rem 0.75rem;
+      border-radius: 6px;
+      font: inherit;
+    }
+    .pk-ext2-result {
+      margin-top: 0.9rem;
+      padding: 0.75rem 0.9rem;
+      border: 1px dashed currentColor;
+      border-radius: 6px;
+    }
+    .pk-ext2-result strong {
+      display: block;
+      font-size: 1.15rem;
+      margin-top: 0.2rem;
+    }
+    .pk-ext2-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 0.85rem;
+    }
+    .pk-ext2-feedback {
+      margin: 0.6rem 0 0;
+      font-size: 0.9rem;
+      opacity: 0.85;
+      min-height: 1.2em;
+    }
+    .pk-ext2-a11y-bar {
+      position: fixed;
+      left: 1.25rem;
+      bottom: 1.25rem;
+      z-index: 998;
+      display: flex;
+      gap: 0.35rem;
+      padding: 0.35rem;
+      border: 1px solid currentColor;
+      border-radius: 8px;
+      background: Canvas;
+      color: CanvasText;
+    }
+    .pk-ext2-a11y-bar button {
+      padding: 0.35rem 0.55rem;
+      font: inherit;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    html.pk-ext2-dark {
+      filter: invert(0.92) hue-rotate(180deg);
+      background-color: #111;
+    }
+    html.pk-ext2-dark img,
+    html.pk-ext2-dark picture,
+    html.pk-ext2-dark video,
+    html.pk-ext2-dark svg {
+      filter: invert(1) hue-rotate(180deg);
+    }
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#konten-utama">Langsung ke konten utama</a>
@@ -243,6 +346,77 @@
         <p>Hubungi sekretariat@panggungkampus.ac.id atau datang langsung ke meja informasi panitia.</p>
       </details>
     </section>
+
+    <!-- [TAMBAHAN FITUR BARU] Statistik, Kalkulator Tiket, & Ekspor Kalender -->
+    <section class="section-block" aria-labelledby="pk-ext2-judul-statistik">
+      <h2 id="pk-ext2-judul-statistik">Ringkasan Statistik Jadwal</h2>
+      <div class="pk-ext2-stats-grid">
+        <div class="pk-ext2-stat-card">
+          <span class="pk-ext2-stat-label">Total Acara Terdaftar</span>
+          <span class="pk-ext2-stat-value" id="pk-ext2-stat-total">-</span>
+        </div>
+        <div class="pk-ext2-stat-card">
+          <span class="pk-ext2-stat-label">Jumlah Kategori</span>
+          <span class="pk-ext2-stat-value" id="pk-ext2-stat-categories">-</span>
+        </div>
+        <div class="pk-ext2-stat-card">
+          <span class="pk-ext2-stat-label">Lokasi Gedung</span>
+          <span class="pk-ext2-stat-value" id="pk-ext2-stat-venues">-</span>
+        </div>
+        <div class="pk-ext2-stat-card">
+          <span class="pk-ext2-stat-label">Tiket Mulai Dari</span>
+          <span class="pk-ext2-stat-value" id="pk-ext2-stat-minprice">-</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block" aria-labelledby="pk-ext2-judul-alat">
+      <h2 id="pk-ext2-judul-alat">Alat Bantu Pengunjung</h2>
+      <div class="pk-ext2-panel-grid">
+        <div class="pk-ext2-box">
+          <h3>Kalkulator Estimasi Biaya Tiket</h3>
+          <div class="pk-ext2-field">
+            <label for="pk-ext2-calc-event">Pilih Acara</label>
+            <select id="pk-ext2-calc-event">
+              <option value="">Memuat daftar acara...</option>
+            </select>
+          </div>
+          <div class="pk-ext2-field">
+            <label for="pk-ext2-calc-qty">Jumlah Tiket (maks. 5)</label>
+            <input type="number" id="pk-ext2-calc-qty" min="1" max="5" value="1">
+          </div>
+          <div class="pk-ext2-result" aria-live="polite">
+            <span id="pk-ext2-calc-detail">Pilih acara untuk melihat estimasi biaya.</span>
+            <strong id="pk-ext2-calc-total">Rp 0</strong>
+          </div>
+          <div class="pk-ext2-actions">
+            <a class="btn btn-primary" href="./tiket.html">Lanjut Pesan Tiket</a>
+          </div>
+        </div>
+
+        <div class="pk-ext2-box">
+          <h3>Bagikan & Simpan ke Kalender</h3>
+          <div class="pk-ext2-field">
+            <label for="pk-ext2-share-event">Pilih Acara</label>
+            <select id="pk-ext2-share-event">
+              <option value="">Memuat daftar acara...</option>
+            </select>
+          </div>
+          <div class="pk-ext2-actions">
+            <button type="button" id="pk-ext2-download-ics" class="btn btn-primary pk-ext-btn">
+              Unduh Kalender (.ics)
+            </button>
+            <button type="button" id="pk-ext2-copy-info" class="btn pk-ext-btn">
+              Salin Info
+            </button>
+            <button type="button" id="pk-ext2-share-wa" class="btn pk-ext-btn">
+              Bagikan WhatsApp
+            </button>
+          </div>
+          <p class="pk-ext2-feedback" id="pk-ext2-share-feedback" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
@@ -255,6 +429,14 @@
   <button type="button" id="pk-ext-back-top" class="btn btn-primary pk-ext-back-top" hidden>
     Ke Atas ↑
   </button>
+
+  <!-- [TAMBAHAN FITUR BARU] Toolbar Aksesibilitas & Mode Gelap -->
+  <div class="pk-ext2-a11y-bar" role="region" aria-label="Pengaturan tampilan">
+    <button type="button" id="pk-ext2-font-dec" title="Perkecil ukuran teks">A-</button>
+    <button type="button" id="pk-ext2-font-reset" title="Ukuran teks normal">A</button>
+    <button type="button" id="pk-ext2-font-inc" title="Perbesar ukuran teks">A+</button>
+    <button type="button" id="pk-ext2-theme-toggle" title="Ganti mode warna">Mode Gelap</button>
+  </div>
 
   <script src="./js/data.js"></script>
   <script src="./js/index.js"></script>
@@ -443,6 +625,329 @@
 
       backTopBtn.addEventListener('click', function () {
         window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    })();
+  </script>
+
+  <!-- [TAMBAHAN FITUR BARU] Script terpisah (pk-ext2) -->
+  <script id="pk-ext2-script">
+    (function () {
+      'use strict';
+
+      var scheduleBody = document.getElementById('home-schedule-body');
+
+      var statTotal = document.getElementById('pk-ext2-stat-total');
+      var statCategories = document.getElementById('pk-ext2-stat-categories');
+      var statVenues = document.getElementById('pk-ext2-stat-venues');
+      var statMinPrice = document.getElementById('pk-ext2-stat-minprice');
+
+      var calcEvent = document.getElementById('pk-ext2-calc-event');
+      var calcQty = document.getElementById('pk-ext2-calc-qty');
+      var calcDetail = document.getElementById('pk-ext2-calc-detail');
+      var calcTotal = document.getElementById('pk-ext2-calc-total');
+
+      var shareEvent = document.getElementById('pk-ext2-share-event');
+      var downloadIcsBtn = document.getElementById('pk-ext2-download-ics');
+      var copyInfoBtn = document.getElementById('pk-ext2-copy-info');
+      var shareWaBtn = document.getElementById('pk-ext2-share-wa');
+      var shareFeedback = document.getElementById('pk-ext2-share-feedback');
+
+      var fontDecBtn = document.getElementById('pk-ext2-font-dec');
+      var fontResetBtn = document.getElementById('pk-ext2-font-reset');
+      var fontIncBtn = document.getElementById('pk-ext2-font-inc');
+      var themeToggleBtn = document.getElementById('pk-ext2-theme-toggle');
+
+      var STORAGE_THEME = 'pk_ext2_dark_mode_v1';
+      var STORAGE_FONT = 'pk_ext2_font_scale_v1';
+      var cachedEvents = [];
+
+      function parsePrice(text) {
+        var lower = (text || '').toLowerCase();
+        if (lower.indexOf('gratis') !== -1 || lower.indexOf('free') !== -1) {
+          return 0;
+        }
+        var match = text.match(/\d[\d.]*/);
+        if (!match) return null;
+        var num = parseInt(match[0].replace(/\./g, ''), 10);
+        return isNaN(num) ? null : num;
+      }
+
+      function formatRupiah(amount) {
+        if (amount === 0) return 'Gratis';
+        return 'Rp ' + String(amount).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+      }
+
+      function readScheduleEvents() {
+        if (!scheduleBody) return [];
+        var rows = Array.prototype.slice.call(scheduleBody.querySelectorAll('tr')).filter(function (row) {
+          return row.cells && row.cells.length >= 5;
+        });
+
+        return rows.map(function (row) {
+          var priceText = row.cells[4].textContent.trim();
+          return {
+            tanggal: row.cells[0].textContent.trim(),
+            nama: row.cells[1].textContent.trim(),
+            kategori: row.cells[2].textContent.trim(),
+            lokasi: row.cells[3].textContent.trim(),
+            hargaTeks: priceText,
+            hargaAngka: parsePrice(priceText)
+          };
+        });
+      }
+
+      function populateSelect(selectEl, events, placeholder) {
+        var prev = selectEl.value;
+        selectEl.innerHTML = '';
+        var defaultOpt = document.createElement('option');
+        defaultOpt.value = '';
+        defaultOpt.textContent = placeholder;
+        selectEl.appendChild(defaultOpt);
+
+        events.forEach(function (ev, idx) {
+          var opt = document.createElement('option');
+          opt.value = String(idx);
+          opt.textContent = ev.nama + ' (' + ev.tanggal + ')';
+          selectEl.appendChild(opt);
+        });
+
+        if (prev !== '' && Number(prev) < events.length) {
+          selectEl.value = prev;
+        }
+      }
+
+      function updateStatsAndTools() {
+        cachedEvents = readScheduleEvents();
+
+        if (!cachedEvents.length) {
+          statTotal.textContent = '0';
+          statCategories.textContent = '0';
+          statVenues.textContent = '0';
+          statMinPrice.textContent = '-';
+          populateSelect(calcEvent, [], 'Belum ada jadwal acara...');
+          populateSelect(shareEvent, [], 'Belum ada jadwal acara...');
+          updateCalculator();
+          return;
+        }
+
+        var catMap = {};
+        var venueMap = {};
+        var minPrice = null;
+
+        cachedEvents.forEach(function (ev) {
+          if (ev.kategori) catMap[ev.kategori] = true;
+          if (ev.lokasi) venueMap[ev.lokasi] = true;
+          if (ev.hargaAngka !== null && (minPrice === null || ev.hargaAngka < minPrice)) {
+            minPrice = ev.hargaAngka;
+          }
+        });
+
+        statTotal.textContent = String(cachedEvents.length);
+        statCategories.textContent = String(Object.keys(catMap).length);
+        statVenues.textContent = String(Object.keys(venueMap).length);
+        statMinPrice.textContent = minPrice !== null ? formatRupiah(minPrice) : '-';
+
+        populateSelect(calcEvent, cachedEvents, 'Pilih acara dari direktori...');
+        populateSelect(shareEvent, cachedEvents, 'Pilih acara untuk dibagikan...');
+        updateCalculator();
+      }
+
+      function updateCalculator() {
+        var idx = calcEvent.value;
+        var qty = parseInt(calcQty.value, 10);
+        if (isNaN(qty) || qty < 1) qty = 1;
+        if (qty > 5) qty = 5;
+        calcQty.value = String(qty);
+
+        if (idx === '' || !cachedEvents[Number(idx)]) {
+          calcDetail.textContent = 'Pilih acara untuk melihat estimasi biaya.';
+          calcTotal.textContent = 'Rp 0';
+          return;
+        }
+
+        var ev = cachedEvents[Number(idx)];
+        if (ev.hargaAngka === null) {
+          calcDetail.textContent = ev.nama + ' • Harga: ' + ev.hargaTeks;
+          calcTotal.textContent = 'Lihat Detail';
+          return;
+        }
+
+        var total = ev.hargaAngka * qty;
+        calcDetail.textContent = ev.nama + ' (' + qty + ' x ' + formatRupiah(ev.hargaAngka) + ')';
+        calcTotal.textContent = formatRupiah(total);
+      }
+
+      calcEvent.addEventListener('change', updateCalculator);
+      calcQty.addEventListener('input', updateCalculator);
+
+      function getSelectedShareEvent() {
+        var idx = shareEvent.value;
+        if (idx === '' || !cachedEvents[Number(idx)]) {
+          shareFeedback.textContent = 'Silakan pilih acara terlebih dahulu.';
+          shareEvent.focus();
+          return null;
+        }
+        return cachedEvents[Number(idx)];
+      }
+
+      function parseIndoDateToIcs(dateStr) {
+        var months = {
+          januari: 1, jan: 1, februari: 2, feb: 2, maret: 3, mar: 3,
+          april: 4, apr: 4, mei: 5, juni: 6, jun: 6, juli: 7, jul: 7,
+          agustus: 8, agu: 8, agt: 8, september: 9, sep: 9,
+          oktober: 10, okt: 10, november: 11, nov: 11, desember: 12, des: 12
+        };
+
+        var year = 2027, month = 1, day = 15;
+        var iso = dateStr.match(/(\d{4})-(\d{1,2})-(\d{1,2})/);
+        if (iso) {
+          year = parseInt(iso[1], 10);
+          month = parseInt(iso[2], 10);
+          day = parseInt(iso[3], 10);
+        } else {
+          var parts = dateStr.toLowerCase().match(/(\d{1,2})\s+([a-z]+)\s+(\d{4})/);
+          if (parts && months[parts[2]]) {
+            day = parseInt(parts[1], 10);
+            month = months[parts[2]];
+            year = parseInt(parts[3], 10);
+          }
+        }
+
+        function pad(n) { return n < 10 ? '0' + n : String(n); }
+        var start = new Date(year, month - 1, day);
+        var end = new Date(year, month - 1, day + 1);
+        return {
+          start: start.getFullYear() + pad(start.getMonth() + 1) + pad(start.getDate()),
+          end: end.getFullYear() + pad(end.getMonth() + 1) + pad(end.getDate())
+        };
+      }
+
+      function escapeIcs(text) {
+        return String(text || '').replace(/\\/g, '\\\\').replace(/,/g, '\\,').replace(/;/g, '\\;').replace(/\n/g, '\\n');
+      }
+
+      downloadIcsBtn.addEventListener('click', function () {
+        var ev = getSelectedShareEvent();
+        if (!ev) return;
+
+        var dates = parseIndoDateToIcs(ev.tanggal);
+        var icsContent = [
+          'BEGIN:VCALENDAR',
+          'VERSION:2.0',
+          'PRODID:-//Panggung Kampus//Portal Event//ID',
+          'BEGIN:VEVENT',
+          'DTSTART;VALUE=DATE:' + dates.start,
+          'DTEND;VALUE=DATE:' + dates.end,
+          'SUMMARY:' + escapeIcs(ev.nama),
+          'LOCATION:' + escapeIcs(ev.lokasi),
+          'DESCRIPTION:' + escapeIcs('Kategori: ' + ev.kategori + ' | Tanggal: ' + ev.tanggal + ' | Tiket Mulai: ' + ev.hargaTeks),
+          'END:VEVENT',
+          'END:VCALENDAR'
+        ].join('\r\n');
+
+        var blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+        var url = URL.createObjectURL(blob);
+        var link = document.createElement('a');
+        link.href = url;
+        link.download = ev.nama.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '.ics';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+        shareFeedback.textContent = 'File kalender (.ics) berhasil diunduh.';
+      });
+
+      function buildShareText(ev) {
+        return 'Info Acara Panggung Kampus:\n' +
+          ev.nama + '\n' +
+          'Tanggal: ' + ev.tanggal + '\n' +
+          'Kategori: ' + ev.kategori + '\n' +
+          'Lokasi: ' + ev.lokasi + '\n' +
+          'Tiket Mulai: ' + ev.hargaTeks;
+      }
+
+      copyInfoBtn.addEventListener('click', function () {
+        var ev = getSelectedShareEvent();
+        if (!ev) return;
+        var text = buildShareText(ev);
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            shareFeedback.textContent = 'Info acara berhasil disalin ke clipboard.';
+          }, function () {
+            shareFeedback.textContent = 'Gagal menyalin otomatis. Silakan salin manual.';
+          });
+        } else {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          try {
+            document.execCommand('copy');
+            shareFeedback.textContent = 'Info acara berhasil disalin ke clipboard.';
+          } catch (e) {
+            shareFeedback.textContent = 'Gagal menyalin otomatis.';
+          }
+          document.body.removeChild(ta);
+        }
+      });
+
+      shareWaBtn.addEventListener('click', function () {
+        var ev = getSelectedShareEvent();
+        if (!ev) return;
+        var waUrl = 'https://wa.me/?text=' + encodeURIComponent(buildShareText(ev));
+        window.open(waUrl, '_blank', 'noopener,noreferrer');
+        shareFeedback.textContent = 'Membuka WhatsApp untuk membagikan jadwal...';
+      });
+
+      if (scheduleBody) {
+        var ext2Observer = new MutationObserver(updateStatsAndTools);
+        ext2Observer.observe(scheduleBody, { childList: true });
+        updateStatsAndTools();
+      }
+
+      // Kontrol Aksesibilitas & Mode Gelap
+      function applyTheme(isDark) {
+        if (isDark) {
+          document.documentElement.classList.add('pk-ext2-dark');
+          themeToggleBtn.textContent = 'Mode Terang';
+        } else {
+          document.documentElement.classList.remove('pk-ext2-dark');
+          themeToggleBtn.textContent = 'Mode Gelap';
+        }
+        try {
+          localStorage.setItem(STORAGE_THEME, isDark ? '1' : '0');
+        } catch (e) {}
+      }
+
+      function applyFontScale(scale) {
+        var clamped = Math.max(85, Math.min(125, scale));
+        document.documentElement.style.fontSize = clamped + '%';
+        try {
+          localStorage.setItem(STORAGE_FONT, String(clamped));
+        } catch (e) {}
+        return clamped;
+      }
+
+      var currentScale = 100;
+      try {
+        var savedTheme = localStorage.getItem(STORAGE_THEME);
+        if (savedTheme === '1') applyTheme(true);
+        var savedFont = parseInt(localStorage.getItem(STORAGE_FONT), 10);
+        if (!isNaN(savedFont)) currentScale = applyFontScale(savedFont);
+      } catch (e) {}
+
+      themeToggleBtn.addEventListener('click', function () {
+        applyTheme(!document.documentElement.classList.contains('pk-ext2-dark'));
+      });
+      fontDecBtn.addEventListener('click', function () {
+        currentScale = applyFontScale(currentScale - 10);
+      });
+      fontResetBtn.addEventListener('click', function () {
+        currentScale = applyFontScale(100);
+      });
+      fontIncBtn.addEventListener('click', function () {
+        currentScale = applyFontScale(currentScale + 10);
       });
     })();
   </script>
