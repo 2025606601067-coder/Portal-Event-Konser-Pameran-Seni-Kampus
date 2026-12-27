@@ -1,134 +1,139 @@
-(function () {
-  const events = Array.isArray(window.PORTAL_EVENTS) ? window.PORTAL_EVENTS : [];
-  const helpers = window.PORTAL_HELPERS;
-  const searchInput = document.getElementById("filter-search");
-  const categorySelect = document.getElementById("filter-category");
-  const quotaSelect = document.getElementById("filter-quota");
-  const sortSelect = document.getElementById("filter-sort");
-  const filterForm = document.getElementById("event-filter-form");
-  const statusEl = document.getElementById("results-status");
-  const gridEl = document.getElementById("event-catalog-grid");
+document.addEventListener("DOMContentLoaded", function () {
+  const events = window.PORTAL_EVENTS || [];
+  const h = window.PORTAL_HELPERS;
+  if (!h || events.length === 0) return;
 
-  function formatRupiah(angka) {
-    return helpers ? helpers.formatRupiah(angka) : "Rp " + Number(angka).toLocaleString("id-ID");
+  h.syncEventQuotas();
+
+  const sorotanBox = document.getElementById("sorotan-event-box");
+  const grid = document.getElementById("grid-event");
+  const cari = document.getElementById("cari-event");
+  const kat = document.getElementById("filter-kategori");
+  const kuota = document.getElementById("filter-kuota");
+  const reset = document.getElementById("btn-reset");
+  const info = document.getElementById("info-hasil");
+  const kosong = document.getElementById("kosong-event");
+
+  function renderSorotan() {
+    if (!sorotanBox) return;
+    const ev = h.getFeaturedEvent();
+    const qMeta = h.getQuotaMeta(ev);
+    const minPrice = h.getMinPrice(ev);
+
+    sorotanBox.innerHTML = "";
+    const card = document.createElement("article");
+    card.className = "sorotan-banner-card";
+
+    const media = h.createMediaElement(ev, "sorotan-media-frame");
+
+    const body = document.createElement("div");
+    body.className = "sorotan-banner-body";
+    body.innerHTML = `
+      <div class="sorotan-badges">
+        <span class="badge-emas">Sorotan Utama</span>
+        <span class="badge-hangat">${h.escapeHtml(ev.category)}</span>
+        <span class="${qMeta.badgeClass}">${h.escapeHtml(qMeta.label)}</span>
+      </div>
+      <h2>${h.escapeHtml(ev.title)}</h2>
+      <p>${h.escapeHtml(ev.summary)}</p>
+      <div class="sorotan-meta-list">
+        <span>${h.escapeHtml(ev.dateText)}</span>
+        <span>&middot;</span>
+        <span>${h.escapeHtml(ev.timeText)}</span>
+        <span>&middot;</span>
+        <span>${h.escapeHtml(ev.venue)}</span>
+      </div>
+      <div class="sorotan-price-row">
+        <span class="price-tag">Mulai ${h.formatRupiah(minPrice)}</span>
+        <div class="sorotan-actions">
+          <a class="btn-utama" href="./detail.html?id=${encodeURIComponent(ev.id)}">Lihat Detail &amp; Jadwal</a>
+          <a class="btn-biasa" href="./tiket.html?id=${encodeURIComponent(ev.id)}">Pesan Tiket</a>
+        </div>
+      </div>
+    `;
+
+    card.appendChild(media);
+    card.appendChild(body);
+    sorotanBox.appendChild(card);
   }
 
-  function getMinPrice(ev) {
-    if (!ev.tiers || ev.tiers.length === 0) return 0;
-    return Math.min.apply(null, ev.tiers.map(function (t) { return t.price; }));
-  }
+  function renderGrid() {
+    const q = cari.value.trim().toLowerCase();
+    const k = kat.value;
+    const s = kuota.value;
 
-  function getTotalQuota(ev) {
-    if (!ev.tiers || ev.tiers.length === 0) return 0;
-    return ev.tiers.reduce(function (sum, t) { return sum + t.quota; }, 0);
-  }
-
-  function renderEvents() {
-    if (helpers) helpers.syncEventQuotas();
-
-    const keyword = (searchInput.value || "").trim().toLowerCase();
-    const category = categorySelect.value;
-    const quotaFilter = quotaSelect.value;
-    const sortBy = sortSelect.value;
-
-    const filtered = events.filter(function (ev) {
-      const totalQuota = getTotalQuota(ev);
-      const matchCategory = category === "semua" || ev.category === category;
-      const matchQuota =
-        quotaFilter === "semua" ||
-        (quotaFilter === "terbatas" && totalQuota <= 150) ||
-        (quotaFilter === "banyak" && totalQuota > 150);
-
-      const searchableText = [
-        ev.title,
-        ev.category,
-        ev.venue,
-        ev.organizer,
-        ev.summary
-      ].join(" ").toLowerCase();
-
-      const matchKeyword = keyword === "" || searchableText.indexOf(keyword) !== -1;
-      return matchCategory && matchQuota && matchKeyword;
+    const list = events.filter(function (ev) {
+      const qMeta = h.getQuotaMeta(ev);
+      const matchKat = k === "semua" || h.getCategoryKey(ev.category) === k;
+      const matchKuota = s === "semua" || qMeta.filterKey === s;
+      const haystack = (ev.title + " " + ev.venue + " " + ev.organizer + " " + ev.summary).toLowerCase();
+      const matchQ = !q || haystack.includes(q);
+      return matchKat && matchKuota && matchQ;
     });
 
-    filtered.sort(function (a, b) {
-      if (sortBy === "harga-rendah") {
-        return getMinPrice(a) - getMinPrice(b);
-      }
-      if (sortBy === "harga-tinggi") {
-        return getMinPrice(b) - getMinPrice(a);
-      }
-      return a.sortDate.localeCompare(b.sortDate);
+    grid.innerHTML = "";
+    info.textContent = "Menampilkan " + list.length + " dari " + events.length + " agenda terdaftar.";
+    kosong.hidden = list.length > 0;
+
+    list.forEach(function (ev) {
+      const qMeta = h.getQuotaMeta(ev);
+      const minPrice = h.getMinPrice(ev);
+      const card = document.createElement("article");
+      card.className = ev.featured ? "event-card is-featured" : "event-card";
+
+      const top = document.createElement("div");
+      top.className = "event-card-top";
+
+      const media = h.createMediaElement(ev, "event-card-media");
+
+      const badges = document.createElement("div");
+      badges.className = "sorotan-badges";
+      badges.innerHTML = (ev.featured ? `<span class="badge-emas">Sorotan Utama</span>` : "") + `<span class="event-tag">${h.escapeHtml(ev.category)}</span>`;
+
+      const body = document.createElement("div");
+      body.className = "event-card-body";
+      body.innerHTML = `
+        <h2>${h.escapeHtml(ev.title)}</h2>
+        <p class="event-card-summary">${h.escapeHtml(ev.summary)}</p>
+        <div class="event-meta-stack">
+          <span>${h.escapeHtml(ev.dateText)} &middot; ${h.escapeHtml(ev.timeText)}</span>
+          <span>${h.escapeHtml(ev.venue)}</span>
+          <span>${h.escapeHtml(ev.organizer)}</span>
+        </div>
+      `;
+
+      top.appendChild(media);
+      top.appendChild(badges);
+      top.appendChild(body);
+
+      const bottom = document.createElement("div");
+      bottom.innerHTML = `
+        <div class="event-price-quota">
+          <span class="price-tag">Mulai ${h.formatRupiah(minPrice)}</span>
+          <span class="${qMeta.badgeClass}">${h.escapeHtml(qMeta.label)}</span>
+        </div>
+        <div class="event-foot-actions">
+          <a href="./detail.html?id=${encodeURIComponent(ev.id)}">Lihat detail &rarr;</a>
+          <a class="link-tiket-mini" href="./tiket.html?id=${encodeURIComponent(ev.id)}">Tiket</a>
+        </div>
+      `;
+
+      card.appendChild(top);
+      card.appendChild(bottom);
+      grid.appendChild(card);
     });
-
-    statusEl.textContent = "Menampilkan " + filtered.length + " dari " + events.length + " agenda terdaftar.";
-
-    if (filtered.length === 0) {
-      gridEl.innerHTML =
-        '<article class="catalog-item">' +
-          "<h2>Tidak Ada Acara yang Cocok</h2>" +
-          "<p>Kata kunci atau kombinasi filter yang dipilih belum memiliki jadwal. Atur ulang filter untuk melihat seluruh daftar acara.</p>" +
-          '<div class="action-row">' +
-            '<button type="button" class="btn btn-primary" id="reset-filter-btn">Atur Ulang Filter</button>' +
-          "</div>" +
-        "</article>";
-
-      const resetBtn = document.getElementById("reset-filter-btn");
-      if (resetBtn) {
-        resetBtn.addEventListener("click", function () {
-          filterForm.reset();
-          renderEvents();
-        });
-      }
-      return;
-    }
-
-    gridEl.innerHTML = filtered.map(function (ev) {
-      const minPrice = getMinPrice(ev);
-      const totalQuota = getTotalQuota(ev);
-      const quotaClass = totalQuota <= 145 ? ' class="quota-alert"' : "";
-      const quotaLabel = totalQuota === 0
-        ? "Kuota Habis"
-        : (totalQuota <= 145 ? totalQuota + " kursi tersisa (Terbatas)" : totalQuota + " tiket tersedia");
-
-      const bookAction = totalQuota > 0
-        ? '<a class="btn btn-primary" href="./tiket.html?event=' + encodeURIComponent(ev.id) + '">Pesan Tiket</a>'
-        : "";
-
-      return (
-        '<article class="catalog-item">' +
-          "<h2>" + ev.title + "</h2>" +
-          '<figure class="media-slot ratio-16-10">' +
-            '<img src="' + ev.image + '" alt="' + ev.title + '" width="800" height="500" loading="lazy" onerror="this.parentElement.classList.add(\'is-missing\')">' +
-            "<figcaption>" + ev.image + " (Rasio 16:10)</figcaption>" +
-          "</figure>" +
-          "<p>" + ev.summary + "</p>" +
-          '<dl class="meta-pairs">' +
-            "<dt>Kategori</dt><dd>" + ev.category + "</dd>" +
-            "<dt>Jadwal</dt><dd>" + ev.dateText + " (" + ev.timeText + ")</dd>" +
-            "<dt>Lokasi</dt><dd>" + ev.venue + "</dd>" +
-            "<dt>Kuota</dt><dd" + quotaClass + ">" + quotaLabel + "</dd>" +
-            "<dt>Harga Mulai</dt><dd>" + formatRupiah(minPrice) + "</dd>" +
-          "</dl>" +
-          '<div class="action-row">' +
-            '<a class="btn" href="./detail.html?id=' + encodeURIComponent(ev.id) + '">Lihat Detail</a>' +
-            bookAction +
-          "</div>" +
-        "</article>"
-      );
-    }).join("");
   }
 
-  filterForm.addEventListener("submit", function (e) {
-    e.preventDefault();
-    renderEvents();
+  cari.addEventListener("input", renderGrid);
+  kat.addEventListener("change", renderGrid);
+  kuota.addEventListener("change", renderGrid);
+  reset.addEventListener("click", function () {
+    cari.value = "";
+    kat.value = "semua";
+    kuota.value = "semua";
+    renderGrid();
   });
 
-  searchInput.addEventListener("input", renderEvents);
-  categorySelect.addEventListener("change", renderEvents);
-  quotaSelect.addEventListener("change", renderEvents);
-  sortSelect.addEventListener("change", renderEvents);
-  window.addEventListener("storage", renderEvents);
-
-  renderEvents();
-})();
+  renderSorotan();
+  renderGrid();
+});

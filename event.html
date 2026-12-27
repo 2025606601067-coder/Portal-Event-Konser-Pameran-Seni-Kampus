@@ -1,87 +1,149 @@
 <!DOCTYPE html>
 <html lang="id">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Daftar Event &amp; Pameran | Panggung Kampus</title>
-  <link rel="stylesheet" href="./css/style.css">
-</head>
-<body>
-  <a class="skip-link" href="#konten-utama">Langsung ke daftar event</a>
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar Event — Portal Event Kampus</title>
+    <link rel="stylesheet" href="./css/style.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#konten-utama">Lompat ke konten utama</a>
 
-  <header class="site-topbar">
-    <div class="container topbar-inner">
-      <a class="brand-mark" href="./index.html">Panggung Kampus</a>
-      <nav aria-label="Navigasi utama">
-        <ul class="nav-list">
-          <li><a href="./index.html">Beranda</a></li>
-          <li><a href="./event.html" aria-current="page">Event</a></li>
-          <li><a href="./detail.html">Detail</a></li>
-          <li><a href="./tiket.html">Tiket</a></li>
-          <li><a href="./tentang.html">Tentang</a></li>
-        </ul>
-      </nav>
-    </div>
-  </header>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="logo" href="./index.html">
+          <span class="logo-box" data-fallback="PK">
+            <img class="logo-img" src="./assets/images/logo.jpg" alt>
+          </span>
+          <span class="logo-text">
+            <span class="logo-title">PK <strong>Kampus</strong></span>
+            <span class="logo-sub">Universitas Muhammadiyah Pringsewu</span>
+          </span>
+        </a>
 
-  <main id="konten-utama" class="container">
-    <h1>Katalog Konser, Pameran Seni, dan Teater</h1>
-    <p>
-      Gunakan penyaring kategori, ketersediaan kuota, atau pencarian kata kunci untuk menemukan pertunjukan sesuai jadwal kunjungan Anda.
-    </p>
+        <input class="nav-check" type="checkbox" id="nav-toggle">
+        <label class="nav-toggle" for="nav-toggle">
+          <span class="nav-line" aria-hidden="true"></span>
+          <span class="nav-line" aria-hidden="true"></span>
+          <span class="nav-line" aria-hidden="true"></span>
+          <span class="sr-only">Menu navigasi</span>
+        </label>
 
-    <form class="filter-bar" id="event-filter-form" aria-label="Penyaring daftar acara">
-      <div class="field-group">
-        <label for="filter-search">Cari Judul atau Lokasi</label>
-        <input type="text" id="filter-search" name="search" placeholder="Contoh: Akustik, Galeri, Teater">
+        <nav class="site-nav" aria-label="Navigasi Utama">
+          <ul class="nav-list">
+            <li><a href="./index.html">Beranda</a></li>
+            <li><a href="./event.html" aria-current="page">Event</a></li>
+            <li><a href="./detail.html">Detail</a></li>
+            <li><a href="./tiket.html">Tiket</a></li>
+            <li><a href="./tentang.html">Tentang</a></li>
+          </ul>
+        </nav>
+
+        <a class="btn-nav" href="./tiket.html">Pesan Tiket</a>
       </div>
+    </header>
 
-      <div class="field-group">
-        <label for="filter-category">Kategori Acara</label>
-        <select id="filter-category" name="category">
-          <option value="semua">Semua Kategori</option>
-          <option value="Konser Musik">Konser Musik</option>
-          <option value="Pameran Seni">Pameran Seni</option>
-          <option value="Pertunjukan &amp; Teater">Pertunjukan &amp; Teater</option>
-        </select>
+    <main id="konten-utama">
+      <section class="page-head" aria-labelledby="judul-event">
+        <div class="container">
+          <h1 id="judul-event">Daftar Konser, Pameran Seni, dan Teater</h1>
+          <p>Pantau acara sorotan utama, cari berdasarkan nama acara atau
+            lokasi, lalu saring sesuai kategori dan kuota.</p>
+        </div>
+      </section>
+
+      <section class="section-hangat" aria-label="Sorotan dan Daftar Acara">
+        <div class="container">
+          <div id="sorotan-event-box"></div>
+
+          <div class="filter-box">
+            <div class="filter-grid">
+              <div class="field">
+                <label for="cari-event">Cari judul, lokasi, atau
+                  penyelenggara</label>
+                <input id="cari-event" type="search"
+                  placeholder="Misal: Akustik, Galeri, Teater">
+              </div>
+              <div class="field">
+                <label for="filter-kategori">Kategori</label>
+                <select id="filter-kategori">
+                  <option value="semua">Semua Kategori</option>
+                  <option value="konser">Konser Musik</option>
+                  <option value="pameran">Pameran Seni</option>
+                  <option value="teater">Pertunjukan &amp; Teater</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="filter-kuota">Status kuota</label>
+                <select id="filter-kuota">
+                  <option value="semua">Semua Status</option>
+                  <option value="tersedia">Masih Tersedia</option>
+                  <option value="terbatas">Sisa Sedikit</option>
+                </select>
+              </div>
+              <div class="field-tombol">
+                <button id="btn-reset" class="btn-biasa"
+                  type="button">Reset</button>
+              </div>
+            </div>
+            <p id="info-hasil" class="info-hasil" aria-live="polite">Menampilkan
+              6 dari 6 agenda terdaftar.</p>
+          </div>
+
+          <div id="grid-event" class="event-grid-3"></div>
+          <p id="kosong-event" class="kosong-msg" hidden>Belum ada acara yang
+            cocok dengan filter ini. Coba klik <strong>Reset</strong> untuk
+            menampilkan semua jadwal lagi.</p>
+        </div>
+      </section>
+    </main>
+
+    <section class="cta-section" aria-label="Ajakan">
+      <div class="container">
+        <div class="cta-box">
+          <div>
+            <h2>Tertarik datang ke salah satu acaranya?</h2>
+            <p>Cek daftar jadwal yang tersedia atau coba hitung estimasi harga
+              tiket terlebih dulu.</p>
+          </div>
+          <div class="cta-actions">
+            <a class="btn-utama" href="./event.html">Lihat Semua Event</a>
+            <a class="btn-biasa" href="./tiket.html">Hitung Tiket</a>
+          </div>
+        </div>
       </div>
-
-      <div class="field-group">
-        <label for="filter-quota">Status Kuota</label>
-        <select id="filter-quota" name="quota">
-          <option value="semua">Semua Status</option>
-          <option value="terbatas">Kuota Terbatas (&le; 150)</option>
-          <option value="banyak">Kuota Masih Banyak (&gt; 150)</option>
-        </select>
-      </div>
-
-      <div class="field-group">
-        <label for="filter-sort">Urutkan Jadwal</label>
-        <select id="filter-sort" name="sort">
-          <option value="tanggal">Tanggal Terdekat</option>
-          <option value="harga-rendah">Harga Tiket Terendah</option>
-          <option value="harga-tinggi">Harga Tiket Tertinggi</option>
-        </select>
-      </div>
-    </form>
-
-    <p class="results-status" id="results-status" aria-live="polite">Memuat daftar acara kampus...</p>
-
-    <section class="catalog-grid" id="event-catalog-grid" aria-label="Hasil daftar event">
-      <noscript>
-        <p>Aktifkan JavaScript pada peramban untuk menggunakan fitur penyaringan interaktif.</p>
-      </noscript>
     </section>
-  </main>
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <span>Panggung Kampus &copy; 2027. Katalog Resmi Agenda Seni Mahasiswa.</span>
-      <span><a href="./tiket.html">Menuju Halaman Pemesanan Tiket</a></span>
-    </div>
-  </footer>
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <p class="footer-logo">PK <strong>Kampus</strong></p>
+          <p class="footer-desc">Info sederhana seputar jadwal konser musik,
+            pameran seni, dan pementasan teater mahasiswa.</p>
+        </div>
+        <div>
+          <h3>Halaman</h3>
+          <ul class="footer-links">
+            <li><a href="./index.html">Beranda</a></li>
+            <li><a href="./event.html">Daftar Event</a></li>
+            <li><a href="./detail.html">Jadwal &amp; Penampil</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Lainnya</h3>
+          <ul class="footer-links">
+            <li><a href="./tiket.html">Simulasi Tiket</a></li>
+            <li><a href="./tentang.html">Tentang &amp; Tim</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <p>Portal Event Konser &amp; Pameran Seni Kampus &copy; 2027</p>
+        <p>Unit Kesenian Mahasiswa</p>
+      </div>
+    </footer>
 
-  <script src="./js/data.js"></script>
-  <script src="./js/event.js"></script>
-</body>
+    <script src="./js/data.js"></script>
+    <script src="./js/event.js"></script>
+  </body>
 </html>

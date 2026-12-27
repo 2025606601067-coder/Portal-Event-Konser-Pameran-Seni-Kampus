@@ -5,10 +5,12 @@ window.PORTAL_EVENTS = [
     category: "Konser Musik",
     dateText: "Sabtu, 16 Januari 2027",
     sortDate: "2027-01-16",
+    endDate: "2027-01-16",
     timeText: "18.30 - 22.00 WIB",
     venue: "Auditorium Utama Gedung C",
     organizer: "UKM Musik dan Paduan Suara Mahasiswa",
     image: "./assets/images/event-gema-akustik.jpg",
+    hasImage: true,
     imageCaption: "Dokumentasi panggung akustik Auditorium Utama Gedung C (Rasio 16:9)",
     featured: false,
     summary: "Pertunjukan musik akustik dan folk dari empat unit band mahasiswa dengan tata suara intim di auditorium utama.",
@@ -39,10 +41,12 @@ window.PORTAL_EVENTS = [
     category: "Pameran Seni",
     dateText: "22 - 25 Januari 2027",
     sortDate: "2027-01-22",
+    endDate: "2027-01-25",
     timeText: "10.00 - 20.00 WIB",
     venue: "Galeri Lantai 2 Gedung Perpustakaan",
     organizer: "Himpunan Mahasiswa Desain dan Seni Rupa",
     image: "./assets/images/event-pameran-rupa.jpg",
+    hasImage: false,
     imageCaption: "Ruang pamer lukisan, seni grafis, dan instalasi ruang di Galeri Lantai 2 (Rasio 16:9)",
     featured: false,
     summary: "Pameran 28 karya lukis, cetak saring, dan instalasi arsip visual yang merekam perubahan lanskap permukiman sekitar kampus.",
@@ -72,10 +76,12 @@ window.PORTAL_EVENTS = [
     category: "Pertunjukan & Teater",
     dateText: "Sabtu, 30 Januari 2027",
     sortDate: "2027-01-30",
+    endDate: "2027-01-30",
     timeText: "19.30 - 21.30 WIB",
     venue: "Teater Tertutup Pusat Kegiatan Mahasiswa",
     organizer: "Teater Garis Lurus Kampus",
     image: "./assets/images/event-teater-stasiun.jpg",
+    hasImage: false,
     imageCaption: "Latihan tata panggung dan pencahayaan naskah Ruang Tunggu Stasiun Terakhir (Rasio 16:9)",
     featured: false,
     summary: "Naskah drama realis satu babak tentang lima penumpang kereta malam yang tertahan hujan badai di peron perbatasan.",
@@ -104,11 +110,13 @@ window.PORTAL_EVENTS = [
     category: "Konser Musik",
     dateText: "Sabtu, 6 Februari 2027",
     sortDate: "2027-02-06",
+    endDate: "2027-02-06",
     timeText: "19.00 - 21.30 WIB",
     venue: "Aula Besar Rektorat",
     organizer: "Orkestra Mahasiswa dan Komunitas Karawitan",
-    image:"./assets/images/sorotan-utama.jpg",
+    image: "./assets/images/sorotan-utama.jpg",
     featuredImage: "./assets/images/sorotan-utama.jpg",
+    hasImage: true,
     imageCaption: "Formasi ansambel gesek dan tiup Orkestra Mahasiswa di Aula Besar Rektorat (Rasio 16:9)",
     featured: true,
     summary: "Kolaborasi 42 pemusik orkestra kamar dengan instrumen gamelan dan vokal paduan suara membawakan aransemen lagu daerah.",
@@ -138,10 +146,12 @@ window.PORTAL_EVENTS = [
     category: "Pameran Seni",
     dateText: "12 - 14 Februari 2027",
     sortDate: "2027-02-12",
+    endDate: "2027-02-14",
     timeText: "09.00 - 18.00 WIB",
     venue: "Selasar Timur Gedung Komunikasi",
     organizer: "Klub Fotografi Lensa Kampus",
     image: "./assets/images/event-fotografi-analog.jpg",
+    hasImage: false,
     imageCaption: "Deretan cetakan foto hitam putih proses kamar gelap di Selasar Timur (Rasio 16:9)",
     featured: false,
     summary: "Pameran 65 karya cetak perak gelatin dari negatif film 35mm dan medium format beserta demonstrasi cuci film manual.",
@@ -169,10 +179,12 @@ window.PORTAL_EVENTS = [
     category: "Pertunjukan & Teater",
     dateText: "Jumat, 19 Februari 2027",
     sortDate: "2027-02-19",
+    endDate: "2027-02-19",
     timeText: "19.00 - 22.00 WIB",
     venue: "Amphitheater Terbuka Taman Kampus",
     organizer: "Komunitas Sastra dan Kolektif Synth Kampus",
     image: "./assets/images/event-puisi-bunyi.jpg",
+    hasImage: false,
     imageCaption: "Panggung terbuka Amphitheater Taman Kampus saat sesi pembacaan puisi malam (Rasio 16:9)",
     featured: false,
     summary: "Pertemuan pembacaan puisi kontemporer dengan komposisi synthesizer modular dan proyeksi teks langsung di ruang terbuka.",
@@ -199,6 +211,7 @@ window.PORTAL_EVENTS = [
 
 (function () {
   const STORAGE_KEY = "panggung_kampus_bookings_v1";
+  const LIMITED_QUOTA_THRESHOLD = 150;
 
   window.PORTAL_EVENTS.forEach(function (ev) {
     ev.tiers.forEach(function (tier) {
@@ -208,15 +221,36 @@ window.PORTAL_EVENTS = [
     });
   });
 
-  function syncEventQuotas() {
-    let bookings = [];
+  function escapeHtml(value) {
+    return String(value == null ? "" : value)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function loadBookings() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
-      bookings = raw ? JSON.parse(raw) : [];
+      const parsed = raw ? JSON.parse(raw) : [];
+      return Array.isArray(parsed) ? parsed : [];
     } catch (err) {
-      bookings = [];
+      return [];
     }
+  }
 
+  function saveBookings(bookings) {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(bookings));
+    } catch (err) {
+      return false;
+    }
+    return true;
+  }
+
+  function syncEventQuotas() {
+    const bookings = loadBookings();
     window.PORTAL_EVENTS.forEach(function (ev) {
       ev.tiers.forEach(function (tier) {
         const used = bookings
@@ -250,13 +284,80 @@ window.PORTAL_EVENTS = [
     return ev.tiers.reduce(function (sum, t) { return sum + t.quota; }, 0);
   }
 
+  function getCategoryKey(category) {
+    const lower = String(category || "").toLowerCase();
+    if (lower.includes("konser")) return "konser";
+    if (lower.includes("pameran")) return "pameran";
+    return "teater";
+  }
+
+  function getCategoryBannerMarkup(category) {
+    const key = getCategoryKey(category);
+    if (key === "konser") {
+      return `<div class="banner-kartu banner-krem" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg><span>Konser Musik</span></div>`;
+    }
+    if (key === "pameran") {
+      return `<div class="banner-kartu banner-batu" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="m21 15-5-5L5 21"></path></svg><span>Pameran Seni</span></div>`;
+    }
+    return `<div class="banner-kartu banner-terakota" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v6a8 8 0 0 1-16 0V4z"></path><path d="M9 9h.01M15 9h.01"></path><path d="M9.5 14a3.5 3.5 0 0 0 5 0"></path></svg><span>Pertunjukan &amp; Teater</span></div>`;
+  }
+
+  function createMediaElement(ev, wrapperClass) {
+    const wrap = document.createElement("div");
+    wrap.className = wrapperClass;
+    if (ev.hasImage && ev.image) {
+      const img = document.createElement("img");
+      img.src = ev.image;
+      img.alt = ev.imageCaption || ev.title;
+      img.loading = "lazy";
+      img.addEventListener("error", function () {
+        wrap.innerHTML = getCategoryBannerMarkup(ev.category);
+      });
+      wrap.appendChild(img);
+    } else {
+      wrap.innerHTML = getCategoryBannerMarkup(ev.category);
+    }
+    return wrap;
+  }
+
+  function getQuotaMeta(ev) {
+    const total = getTotalQuota(ev);
+    const isLimited = total <= LIMITED_QUOTA_THRESHOLD;
+    return {
+      total: total,
+      isLimited: isLimited,
+      filterKey: isLimited ? "terbatas" : "tersedia",
+      badgeClass: isLimited ? "status-sisa" : "status-aman",
+      label: isLimited ? "Sisa " + total + " kursi" : "Tersedia"
+    };
+  }
+
+  function getFeaturedEvent() {
+    return window.PORTAL_EVENTS.find(function (ev) { return ev.featured; }) || window.PORTAL_EVENTS[0];
+  }
+
+  function getEventById(id) {
+    if (!id) return getFeaturedEvent();
+    return window.PORTAL_EVENTS.find(function (ev) { return ev.id === id; }) || getFeaturedEvent();
+  }
+
   window.PORTAL_HELPERS = {
     STORAGE_KEY: STORAGE_KEY,
+    LIMITED_QUOTA_THRESHOLD: LIMITED_QUOTA_THRESHOLD,
+    escapeHtml: escapeHtml,
+    loadBookings: loadBookings,
+    saveBookings: saveBookings,
     syncEventQuotas: syncEventQuotas,
     formatRupiah: formatRupiah,
     getMinPrice: getMinPrice,
     getMaxPrice: getMaxPrice,
-    getTotalQuota: getTotalQuota
+    getTotalQuota: getTotalQuota,
+    getCategoryKey: getCategoryKey,
+    getCategoryBannerMarkup: getCategoryBannerMarkup,
+    createMediaElement: createMediaElement,
+    getQuotaMeta: getQuotaMeta,
+    getFeaturedEvent: getFeaturedEvent,
+    getEventById: getEventById
   };
 
   syncEventQuotas();

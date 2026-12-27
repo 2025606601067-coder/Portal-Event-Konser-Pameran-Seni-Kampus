@@ -1,0 +1,13 @@
+Daftar file gambar di folder assets/images/:
+
+Sudah tersedia:
+- sorotan-utama.jpg (1344 x 756 px) — hero beranda dan Konser Kamar: Simfoni Muda
+- event-gema-akustik.jpg (867 x 1156 px) — Gema Akustik Malam Minggu
+
+Opsional (jika ingin mengganti banner warna kategori dengan foto asli):
+- event-pameran-rupa.jpg (960 x 540 px)
+- event-teater-stasiun.jpg (960 x 540 px)
+- event-fotografi-analog.jpg (960 x 540 px)
+- event-puisi-bunyi.jpg (960 x 540 px)
+
+Setelah file opsional ditambahkan, ubah nilai hasImage dari false menjadi true pada acara terkait di js/data.js.
